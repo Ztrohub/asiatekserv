@@ -1,0 +1,117 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  active?: string;
+}
+const { title, active = '' } = Astro.props;
+const user = Astro.locals.user;
+
+const links = [
+  { href: '/', label: 'Dashboard Pekerjaan', icon: '▦', admin: false },
+  { href: '/customer', label: 'Customer', icon: '🧑‍💼', admin: true },
+  { href: '/tipe-pekerjaan', label: 'Tipe Pekerjaan', icon: '🔧', admin: true },
+  { href: '/jabatan', label: 'Jabatan', icon: '🏷', admin: true },
+  { href: '/pekerja', label: 'Pekerja', icon: '👷', admin: true },
+];
+const initials = (user?.nama ?? '').split(' ').map((s) => s[0]).join('').slice(0, 2).toUpperCase();
+---
+
+<!doctype html>
+<html lang="id" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Pencatatan service Asia Teknik Service" />
+    <title>{title} · Asia Teknik Service</title>
+    <!-- Terapkan tema tersimpan sebelum halaman tampil. Default: dark -->
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+  </head>
+  <body>
+    <div class:list={[user ? "app" : "login-page"]} id="app">
+      {user && (
+        <aside class="sidebar">
+          <div class="brand">
+            <div class="brand-mark">AT</div>
+            <div>
+              <div class="brand-name">Asia Teknik</div>
+              <div class="brand-sub">Pencatatan Service</div>
+            </div>
+          </div>
+          <nav class="nav" aria-label="Menu utama">
+            {links
+              .filter((l) => !l.admin || user.is_admin)
+              .map((l) => (
+                <>
+                  <a href={l.href} class:list={[{ active: active === l.href }]}>
+                    <span aria-hidden="true">{l.icon}</span>
+                    {l.label}
+                  </a>
+                </>
+              ))}
+          </nav>
+          <div class="sidebar-foot">
+            <div class="userbox">
+              <div class="avatar">{initials}</div>
+              <div>
+                <div class="user-name">{user.nama}</div>
+                <div class="user-role">{user.jabatan_nama}</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-ghost theme-btn" id="theme-toggle" aria-label="Ganti mode tampilan">
+              <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span id="theme-label">Mode terang</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-danger-solid" id="logout">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Keluar
+            </button>
+          </div>
+        </aside>
+      )}
+      {user && <button type="button" class="btn btn-icon menu-btn" id="menu-btn" aria-label="Buka menu">☰</button>}
+      <main class:list={[user ? "main" : "login-main"]}>
+        <slot />
+      </main>
+    </div>
+    <script>
+      const app = document.getElementById('app');
+      const themeBtn = document.getElementById('theme-toggle');
+      const setLabel = () => {
+        const label = document.getElementById('theme-label');
+        if (label) label.textContent = document.documentElement.dataset.theme === 'light' ? 'Mode gelap' : 'Mode terang';
+      };
+      setLabel();
+      themeBtn?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+        setLabel();
+      });
+      const menuBtn = document.getElementById('menu-btn');
+      menuBtn?.addEventListener('click', () => app?.classList.toggle('nav-open'));
+      // Di mobile, klik di luar sidebar (bagian kanan layar) menutup menu
+      document.addEventListener('click', (e) => {
+        if (!app?.classList.contains('nav-open')) return;
+        const t = e.target as Node;
+        if (document.querySelector('.sidebar')?.contains(t) || menuBtn?.contains(t)) return;
+        app.classList.remove('nav-open');
+      });
+      app?.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => app.classList.remove('nav-open')));
+      document.getElementById('logout')?.addEventListener('click', async () => {
+        await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+        location.href = '/login';
+      });
+    </script>
+  </body>
+</html>

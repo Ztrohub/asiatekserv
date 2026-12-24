@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Masuk" active="">
+  <div class="card login-card">
+    <div class="brand">
+      <div class="brand-mark">AT</div>
+      <div>
+        <div class="brand-name">Asia Teknik Service</div>
+        <div class="brand-sub">Pencatatan service</div>
+      </div>
+    </div>
+    <h1 style="font-size:1.35rem">Selamat datang</h1>
+    <p class="muted" style="margin:0.25rem 0 1.25rem">Masuk dengan username dan password Anda.</p>
+    <form id="login-form" class="stack">
+      <div>
+        <label for="username">Username</label>
+        <input id="username" name="username" class="input" required autocomplete="username" />
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" class="input" required autocomplete="current-password" />
+      </div>
+      <p id="login-error" class="form-error" hidden></p>
+      <button class="btn btn-primary btn-lg btn-block" type="submit" id="login-btn">Masuk</button>
+    </form>
+  </div>
+</Layout>
+
+<script>
+  const form = document.getElementById('login-form') as HTMLFormElement;
+  const errEl = document.getElementById('login-error')!;
+  const btn = document.getElementById('login-btn') as HTMLButtonElement;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errEl.hidden = true;
+    btn.disabled = true;
+    const fd = new FormData(form);
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ username: fd.get('username'), password: fd.get('password') }),
+      });
+      if (res.ok) {
+        location.href = '/';
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      errEl.textContent = data.error || 'Gagal masuk, coba lagi';
+      errEl.hidden = false;
+    } catch {
+      errEl.textContent = 'Tidak bisa terhubung ke server';
+      errEl.hidden = false;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>

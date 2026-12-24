@@ -1,0 +1,18 @@
+# Deploy web Asia Teknik Service. Database PostgreSQL sudah ada di tempat lain (tidak dijalankan di sini).
+services:
+  web:
+    build: .
+    image: asiatekserv-web:latest
+    env_file:
+      - .env.production
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4321
+    # Port yang dibuka ke server. Jika memakai reverse proxy HTTPS di server yang sama,
+    # ganti menjadi "127.0.0.1:4321:4321" agar hanya proxy yang bisa mengakses.
+    ports:
+      - "${WEB_PORT:-4321}:4321"
+    # Agar DATABASE_URL bisa memakai host.docker.internal jika database ada di mesin host (Linux/Windows)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Master Jabatan" active="/jabatan">
+  <section class="page-head">
+    <h1>Master Jabatan</h1>
+    <p class="muted">Centang "Admin" untuk jabatan dengan akses penuh. Jabatan lain hanya melihat pekerjaan yang ditugaskan. Urutan jabatan menentukan urutan pekerja di daftar pilihan.</p>
+  </section>
+  <div class="card" id="crud"></div>
+</Layout>
+
+<script>
+  import { mountCrud } from '../scripts/crud';
+  import { badge, chip } from '../scripts/ui';
+
+  mountCrud({
+    root: document.getElementById('crud')!,
+    endpoint: '/api/jabatan',
+    sortable: true,
+    title: 'Jabatan',
+    searchPlaceholder: 'Cari jabatan...',
+    columns: [
+      { key: 'nama', label: 'Nama jabatan', render: (r) => chip(r.nama, r.warna) },
+      { key: 'is_admin', label: 'Admin', render: (r) => (r.is_admin ? badge('Admin', 'info') : badge('Bukan admin', 'muted')) },
+    ],
+    fields: [
+      { name: 'nama', label: 'Nama jabatan', required: true },
+      { name: 'is_admin', label: 'Jabatan admin (akses penuh)', type: 'checkbox' },
+    ],
+  });
+</script>

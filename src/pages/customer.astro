@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Master Customer" active="/customer">
+  <section class="page-head">
+    <h1>Master Customer</h1>
+    <p class="muted">Nama, alamat, dan no telp customer.</p>
+  </section>
+  <div class="card" id="crud"></div>
+</Layout>
+
+<script>
+  import { mountCrud } from '../scripts/crud';
+  import { esc } from '../scripts/ui';
+
+  mountCrud({
+    root: document.getElementById('crud')!,
+    endpoint: '/api/customer',
+    title: 'Customer',
+    searchPlaceholder: 'Cari nama, alamat, no telp...',
+    columns: [
+      { key: 'nama', label: 'Nama' },
+      { key: 'alamat', label: 'Alamat' },
+      { key: 'no_telp', label: 'No telp', render: (r) => esc(r.no_telp || '-') },
+    ],
+    fields: [
+      { name: 'nama', label: 'Nama', required: true },
+      { name: 'alamat', label: 'Alamat', type: 'textarea', required: true },
+      { name: 'no_telp', label: 'No telp', type: 'tel' },
+    ],
+  });
+</script>

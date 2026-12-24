@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Master Pekerja" active="/pekerja">
+  <section class="page-head">
+    <h1>Master Pekerja</h1>
+    <p class="muted">Nama, jabatan, dan akun login pekerja.</p>
+  </section>
+  <div class="card" id="crud"></div>
+</Layout>
+
+<script>
+  import { mountCrud } from '../scripts/crud';
+  import { badge, chip } from '../scripts/ui';
+
+  mountCrud({
+    root: document.getElementById('crud')!,
+    endpoint: '/api/pekerja',
+    title: 'Pekerja',
+    searchPlaceholder: 'Cari nama, username, jabatan...',
+    columns: [
+      { key: 'nama', label: 'Nama', render: (r) => chip(r.nama, r.warna) },
+      { key: 'username', label: 'Username' },
+      { key: 'jabatan_nama', label: 'Jabatan', render: (r) => chip(r.jabatan_nama, r.warna) + (r.is_admin ? ' ' + badge('Admin', 'info') : '') },
+    ],
+    fields: [
+      { name: 'nama', label: 'Nama', required: true },
+      { name: 'username', label: 'Username (untuk login)', required: true },
+      { name: 'password', label: 'Password', type: 'password', required: true },
+      { name: 'jabatan_id', label: 'Jabatan', type: 'select', options: '/api/jabatan', required: true },
+    ],
+  });
+</script>

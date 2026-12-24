@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Master Tipe Pekerjaan" active="/tipe-pekerjaan">
+  <section class="page-head">
+    <h1>Master Tipe Pekerjaan</h1>
+    <p class="muted">Daftar jenis pekerjaan service.</p>
+  </section>
+  <div class="card" id="crud"></div>
+</Layout>
+
+<script>
+  import { mountCrud } from '../scripts/crud';
+
+  mountCrud({
+    root: document.getElementById('crud')!,
+    endpoint: '/api/tipe-pekerjaan',
+    title: 'Tipe Pekerjaan',
+    searchPlaceholder: 'Cari tipe pekerjaan...',
+    columns: [{ key: 'nama', label: 'Nama tipe pekerjaan' }],
+    fields: [{ name: 'nama', label: 'Nama tipe pekerjaan', required: true }],
+  });
+</script>
