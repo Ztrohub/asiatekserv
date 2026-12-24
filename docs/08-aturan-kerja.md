@@ -1,0 +1,34 @@
+# 8. Aturan kerja (dari Kas)
+
+## Bahasa dan gaya balasan
+
+- Balas dalam Bahasa Indonesia yang sederhana dan langsung ke inti.
+- Kalimat utuh. Hindari potongan kalimat dan tanda panah. Hindari tanda hubung panjang (em dash).
+- Waktu dalam zona waktu Kas (WIB) bila memberi tahu jam.
+- Hasil dulu, lalu apa yang perlu dilakukan Kas. Satu pertanyaan jelas, bukan daftar pertanyaan.
+
+## Perubahan database (WAJIB)
+
+- Perubahan struktur database sebisa mungkin **tidak menghapus data lama**.
+- Jika ada perubahan yang berpotensi menghapus data lama, **tahan dulu dan minta konfirmasi Kas** sebelum dijalankan atau di-push.
+- Backup `pg_dump` sebelum migrasi produksi.
+- Lebih detail: [03-database.md](03-database.md).
+
+## Git dan GitHub
+
+- Repo: https://github.com/Ztrohub/asiatekserv.git, branch `main`.
+- Commit dan push hanya jika Kas meminta. Kas sudah menyetujui commit dan push kode pada 24 Desember 2026.
+- Jangan commit file rahasia: `.env`, `.env.production`, dump database.
+- Pesan commit tidak menyebut nama model AI.
+
+## Keamanan dan rahasia
+
+- Password database dan password admin tidak dikirim lewat chat atau dicatat di repo.
+- `admin123` hanya untuk akun awal. Harus diganti sebelum produksi.
+
+## Cara melanjutkan pekerjaan
+
+1. Baca `docs/README.md` dan berkas yang relevan dengan tugas.
+2. Sebelum mengubah struktur database, periksa aturan di atas.
+3. Setelah mengubah kode: jalankan `npm run build` (harus exit 0). Jika mengubah API, uji endpoint dengan `curl`. Jika mengubah UI, uji di browser bila memungkinkan.
+4. Perbarui docs ini bila ada perubahan perilaku.
