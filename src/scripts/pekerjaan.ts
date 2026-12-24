@@ -58,7 +58,7 @@ const jobFields: Field[] = [
 
 const customerFields: Field[] = [
   { name: 'nama', label: 'Nama customer', required: true },
-  { name: 'alamat', label: 'Alamat', type: 'textarea', required: true },
+  { name: 'alamat', label: 'Alamat', type: 'textarea' },
   { name: 'no_telp', label: 'No telp', type: 'tel' },
 ];
 

@@ -14,6 +14,12 @@
 - Backup `pg_dump` sebelum migrasi produksi.
 - Lebih detail: [03-database.md](03-database.md).
 
+## Pemeliharaan dokumentasi (WAJIB)
+
+- Setiap selesai satu perubahan (kode, struktur database, deploy, atau perilaku), **perbarui folder `docs/` pada bagian yang terdampak**: `01` (kebutuhan dan revisi), `02` (struktur), `03` (database), `04` (API), `05` (UI), `06` (deploy), `07` (status dan backlog), `08` (aturan).
+- Tambahkan catatan revisi baru di `01` dan perbarui status di `07`.
+- Jika ada keputusan baru dari Kas, catat di `07` pada bagian keputusan.
+
 ## Git dan GitHub
 
 - Repo: https://github.com/Ztrohub/asiatekserv.git, branch `main`.

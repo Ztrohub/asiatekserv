@@ -57,7 +57,7 @@
 ## Halaman master
 
 - **Pekerja**: kolom nama (chip warna jabatan), username, jabatan (chip warna dan badge Admin).
-- **Customer**: kolom nama, alamat, no telp. Alamat wajib di form.
+- **Customer**: kolom nama, alamat, no telp. Alamat opsional di form.
 - **Tipe pekerjaan**: satu kolom nama.
 - **Jabatan**: kolom nama (chip warna), Admin, aksi. Baris bisa di-drag untuk mengatur urutan. Hint "Geser baris untuk mengatur urutan."
 

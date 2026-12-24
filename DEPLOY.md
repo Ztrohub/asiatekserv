@@ -43,7 +43,41 @@ CREATE DATABASE asiatekserv;
 docker compose build
 ```
 
-## 4. Migrasi database (wajib dijalankan sebelum web pertama kali jalan)
+## 4. Backup database (wajib sebelum migrasi)
+
+Lakukan backup **setiap kali** akan menjalankan migrasi, termasuk saat update kecil. Backup adalah pengaman jika ada hal yang tidak terduga.
+
+Jika `pg_dump` sudah terpasang di server, jalankan:
+
+```powershell
+pg_dump -h HOST -U USER -d asiatekserv -F c -f asiatekserv-YYYYMMDD-HHMM.dump
+```
+
+Jika belum ada `pg_dump`, pakai Docker (folder saat ini ikut dipetakan ke dalam container):
+
+```powershell
+$env:PGPASSWORD = "PASSWORD"
+docker run --rm -e PGPASSWORD -v "${PWD}:/backup" postgres:16-alpine pg_dump -h HOST -U USER -d asiatekserv -F c -f /backup/asiatekserv-YYYYMMDD-HHMM.dump
+Remove-Item Env:PGPASSWORD
+```
+
+Ganti `HOST`, `USER`, dan `PASSWORD` sesuai `DATABASE_URL`. Jika database ada di mesin host, pakai `host.docker.internal` sebagai HOST.
+
+Periksa file backup:
+
+```powershell
+docker run --rm -v "${PWD}:/backup" postgres:16-alpine pg_restore --list /backup/asiatekserv-YYYYMMDD-HHMM.dump
+```
+
+Jika daftar isi tampil tanpa error, file backup valid. Simpan file backup di luar server ini juga (misalnya di drive lain atau cloud pribadi), karena file di server ikut hilang jika server rusak.
+
+Pemulihan (hanya jika diperlukan, dan sebaiknya ke database kosong atau setelah konsultasi dengan Kas):
+
+```powershell
+pg_restore -h HOST -U USER -d asiatekserv --clean --if-exists asiatekserv-YYYYMMDD-HHMM.dump
+```
+
+## 5. Migrasi database (wajib sebelum web pertama kali jalan dan setiap ada perubahan struktur)
 
 ```powershell
 docker compose run --rm web node scripts/migrate.mjs
@@ -57,11 +91,11 @@ Yang dilakukan migrasi:
   - Username: `admin`
   - Password: `admin123`
 
-**Segera ganti password admin** setelah login pertama (lihat langkah 6).
+**Segera ganti password admin** setelah login pertama (lihat langkah 7).
 
 Jika muncul pesan `Skema database siap.`, migrasi berhasil.
 
-## 5. Jalankan website
+## 6. Jalankan website
 
 ```powershell
 docker compose up -d
@@ -71,15 +105,15 @@ docker compose logs -f web
 Website berjalan di port 4321 server. Cek dengan membuka `http://IP-SERVER:4321/login` dari browser.
 Log yang normal menampilkan alamat `http://0.0.0.0:4321`. Tekan Ctrl+C untuk berhenti melihat log (website tetap berjalan).
 
-Untuk membuka website lewat domain dengan HTTPS, lihat bagian 8.
+Untuk membuka website lewat domain dengan HTTPS, lihat bagian 9.
 
-## 6. Ganti password admin
+## 7. Ganti password admin
 
 1. Login sebagai `admin` / `admin123`.
 2. Buka menu **Pekerja**, lalu ubah akun admin dan isi password baru (minimal 6 karakter).
 3. Buat akun pekerja dan jabatan sesuai kebutuhan lewat menu **Jabatan** dan **Pekerja**.
 
-## 7. Memperbarui aplikasi
+## 8. Memperbarui aplikasi
 
 Setiap ada perubahan kode baru:
 
@@ -90,9 +124,10 @@ docker compose run --rm web node scripts/migrate.mjs
 docker compose up -d
 ```
 
-Migrasi tetap dijalankan setiap update, karena bisa ada kolom atau status baru.
+Urutan ini wajib. Image harus di-build ulang sebelum migrasi, karena `schema.sql` dan `migrate.mjs` ikut tersalin ke dalam image.
+Lakukan backup (bagian 4) sebelum migrasi.
 
-## 8. HTTPS dengan reverse proxy (disarankan)
+## 9. HTTPS dengan reverse proxy (disarankan)
 
 Ubah port di `docker-compose.yml` agar hanya bisa diakses dari server itu sendiri:
 
@@ -113,16 +148,6 @@ asiatek.contoh.com {
 
 Setelah itu buka `https://asiatek.contoh.com`. Pastikan `COOKIE_SECURE=1` sudah diisi.
 
-## 9. Backup database
-
-Backup dilakukan di server database (bukan di Docker), misalnya:
-
-```powershell
-pg_dump -h HOST -U USER -d asiatekserv -F c -f asiatekserv-YYYYMMDD.dump
-```
-
-Lakukan backup rutin, terutama sebelum update besar.
-
 ## 10. Masalah yang sering terjadi
 
 | Gejala | Penyebab dan solusi |
@@ -132,7 +157,8 @@ Lakukan backup rutin, terutama sebelum update besar.
 | `password authentication failed` | User atau password database salah. |
 | Login selalu gagal walau password benar, lewat `http://` | `COOKIE_SECURE=1` memakai cookie aman. Akses lewat HTTPS, atau sementara isi `COOKIE_SECURE=0` (hanya untuk uji). |
 | `port is already allocated` | Port 4321 sudah dipakai. Ganti dengan `WEB_PORT=4330 docker compose up -d`. |
-| Tabel tidak ditemukan saat dibuka | Migrasi belum dijalankan. Ulangi langkah 4. |
+| Tabel tidak ditemukan saat dibuka | Migrasi belum dijalankan. Ulangi langkah 5. |
+| Migrasi gagal | Jangan lanjut ke `up -d`. Baca pesan errornya, dan pastikan backup (langkah 4) sudah ada. |
 
 Perintah berguna:
 

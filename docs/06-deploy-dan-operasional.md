@@ -42,8 +42,7 @@ docker compose up -d
 
 ## Backup dan pemulihan
 
-- Backup database sebelum migrasi produksi, lewat `pg_dump -F c` (lihat `DEPLOY.md` bagian 9).
-- **Status**: langkah backup belum ada di urutan `DEPLOY.md`. Kas belum menjawab apakah ditambahkan. Lihat [07-status-dan-backlog.md](07-status-dan-backlog.md).
+- Backup database sebelum migrasi produksi, lewat `pg_dump -F c` (lihat `DEPLOY.md` bagian 4). Langkah ini wajib dan sudah masuk urutan deploy.
 
 ## Akun awal
 

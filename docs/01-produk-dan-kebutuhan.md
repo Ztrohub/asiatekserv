@@ -15,7 +15,7 @@ Pemilik: **Kas**. Hosting produksi: belum berjalan. Kas meminta deploy memakai D
 
 - Login username dan password.
 - Dashboard pekerjaan (tabel, pencarian, filter).
-- Master: pekerja (nama, jabatan, username, password), customer (nama, alamat wajib, no telp), tipe pekerjaan (nama), jabatan (nama, checkbox admin, default bukan admin).
+- Master: pekerja (nama, jabatan, username, password), customer (nama, alamat opsional, no telp), tipe pekerjaan (nama), jabatan (nama, checkbox admin, default bukan admin).
 - Pekerjaan: customer, jenis, deskripsi, pekerja (banyak), status, tanggal dan jam dijadwalkan, tanggal dan jam selesai, keterangan pekerja, biaya service (satu), biaya barang (daftar nama dan harga), status pembayaran.
 - Status: dijadwalkan, dibatalkan, selesai, problem. Status problem memunculkan tombol untuk membuat pekerjaan lanjutan yang merujuk ke pekerjaan itu.
 - Status pembayaran: belum bayar, transfer, tunai.
@@ -30,7 +30,7 @@ Pemilik: **Kas**. Hosting produksi: belum berjalan. Kas meminta deploy memakai D
 3. Tambah pekerjaan dan ubah harus berfungsi. Ringkasan dashboard tidak mengikuti filter: dijadwalkan (semua data), belum bayar (semua data), total (jadwal hari ini).
 4. Pencarian tanpa hasil menampilkan "Tidak ada data yang cocok".
 5. Popup peringatan (pengganti alert browser) untuk konfirmasi hapus dan data belum disimpan.
-6. Alamat customer wajib, dan di form pekerjaan alamat serta no telp customer tampil setelah dipilih.
+6. Alamat customer awalnya wajib, lalu diubah menjadi tidak wajib atas permintaan Kas. Di form pekerjaan, alamat dan no telp customer tampil setelah dipilih.
 7. Setiap jabatan punya warna acak yang tersimpan (admin selalu merah). Nama pekerja tampil berwarna sesuai jabatannya. Pekerja terpilih di form diberi border tebal berwarna.
 8. Jabatan bisa diurutkan dengan drag. Daftar pekerja di form dan filter diurutkan menurut urutan jabatan, lalu abjad.
 9. Filter pekerja di dashboard bisa dicari.
@@ -47,5 +47,7 @@ Pemilik: **Kas**. Hosting produksi: belum berjalan. Kas meminta deploy memakai D
 20. Urutan menu: Dashboard Pekerjaan, Customer, Tipe Pekerjaan, Jabatan, Pekerja.
 21. Deploy: docker compose untuk web saja, panduan DEPLOY.md, git dan push ke GitHub.
 22. **Aturan database**: perubahan struktur tidak boleh menghapus data lama. Jika berpotensi, tahan dan minta konfirmasi Kas. Lihat [03-database.md](03-database.md).
+23. Alamat customer dibuat tidak wajib (di form dan di server). Data lama tidak berubah.
+24. Backup database (`pg_dump`) ditambahkan sebagai langkah wajib sebelum migrasi di `DEPLOY.md`.
 
 Revisi yang sudah dikerjakan tercatat di [07-status-dan-backlog.md](07-status-dan-backlog.md).

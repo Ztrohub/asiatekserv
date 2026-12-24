@@ -30,6 +30,8 @@
 
 ## Keputusan dan asumsi (bisa diubah Kas)
 
+- Alamat customer tidak wajib (keputusan Kas, berlaku di form dan server).
+
 - Warna jabatan acak dari 12 warna. Admin selalu merah.
 - Pekerjaan tanpa pekerja atau tanpa jadwal menjadi draft (bukan ditolak). Selesai dan problem tetap ditolak jika tanpa keduanya.
 - Pekerjaan dibatalkan tidak diubah statusnya walau tanpa pekerja atau jadwal (diasumsikan).
@@ -42,13 +44,10 @@
 
 ## Backlog dan pertanyaan terbuka
 
-1. **Backup di DEPLOY.md**: Kas belum menjawab apakah langkah `pg_dump` ditambahkan ke urutan deploy dan di-push.
-2. **Validasi alamat customer di server**: di UI wajib, tetapi `POST/PUT /api/customer` belum mengecek alamat. Perlu ditambahkan jika Kas setuju.
-3. **Sesi kedaluwarsa**: sesi kedaluwarsa tidak dibersihkan dari tabel (hanya diabaikan saat cek).
-4. **Ganti password pekerja sendiri**: belum ada menu bagi pekerja non-admin untuk ganti password.
-5. **Laporan**: belum ada. Hanya dashboard.
-6. **Hosting produksi**: belum dijalankan. Kas menunda keputusan HTTPS dan domain.
-7. **Commit dokumentasi ini**: menunggu Kas (lihat catatan di bawah).
+1. **Sesi kedaluwarsa**: sesi kedaluwarsa tidak dibersihkan dari tabel (hanya diabaikan saat cek).
+2. **Ganti password pekerja sendiri**: belum ada menu bagi pekerja non-admin untuk ganti password.
+3. **Laporan**: belum ada. Hanya dashboard.
+4. **Hosting produksi**: belum dijalankan. Kas menunda keputusan HTTPS dan domain.
 
 ## Riwayat revisi penting
 

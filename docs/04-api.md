@@ -35,7 +35,7 @@ Halaman: `/login` (publik). Halaman lain redirect ke `/login` jika belum login. 
 
 | Method | Path | Catatan |
 | --- | --- | --- |
-| GET, POST | `/api/customer` | Body `{nama, alamat, no_telp}`. Nama wajib. Alamat wajib di UI (server belum memastikan, lihat backlog). |
+| GET, POST | `/api/customer` | Body `{nama, alamat, no_telp}`. Nama wajib. Alamat opsional. |
 | PUT, DELETE | `/api/customer/:id` | DELETE 409 jika masih dipakai pekerjaan. |
 
 ## Tipe pekerjaan (admin)
