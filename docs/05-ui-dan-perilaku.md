@@ -3,6 +3,7 @@
 ## Umum
 
 - **Tema**: default dark. Pilihan disimpan di `localStorage` kunci `theme`. Tombol di sidebar memakai ikon bulan (dark) dan matahari (light), dengan label "Mode terang" atau "Mode gelap".
+- **Versi**: di bagian bawah sidebar tampil "Versi vX.Y.Z". Klik membuka halaman **Versi** (`/versi`) yang berisi catatan semua versi.
 - **Sidebar** (admin dan pekerja): Dashboard Pekerjaan, Customer, Tipe Pekerjaan, Jabatan, Pekerja. Menu master hanya untuk admin. Di layar sempit (≤900px) sidebar berupa drawer. Dibuka dengan tombol ☰. Ditutup dengan klik di luar sidebar. Sidebar bisa di-scroll di layar pendek. Tombol **Keluar** berwarna merah dengan ikon.
 - **Popup** (`openModal`): overlay dengan judul, body, dan footer. Footer berisi "← Kembali ke tabel" (menutup popup). Escape juga menutup.
 - **Konfirmasi** (`confirmDialog`): pengganti `confirm()` bawaan browser. Dipakai untuk hapus dan data belum disimpan.

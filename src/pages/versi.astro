@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { CHANGELOG, APP_VERSION } from '../lib/changelog';
+---
+
+<Layout title="Versi" active="/versi">
+  <section class="page-head">
+    <h1>Catatan versi</h1>
+    <p class="muted">Versi saat ini: <strong>v{APP_VERSION}</strong>. Setiap perubahan menaikkan versi dan dicatat di sini.</p>
+  </section>
+  <div class="card changelog">
+    {CHANGELOG.map((e) => (
+      <article class="release">
+        <header class="release-head">
+          <span class="badge badge-info">v{e.version}</span>
+          <strong>{e.title}</strong>
+          <span class="muted release-date">{e.date}</span>
+        </header>
+        <ul>
+          {e.items.map((it) => <li>{it}</li>)}
+        </ul>
+      </article>
+    ))}
+  </div>
+</Layout>

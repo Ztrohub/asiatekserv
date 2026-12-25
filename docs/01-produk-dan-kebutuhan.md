@@ -49,5 +49,6 @@ Pemilik: **Kas**. Hosting produksi: belum berjalan. Kas meminta deploy memakai D
 22. **Aturan database**: perubahan struktur tidak boleh menghapus data lama. Jika berpotensi, tahan dan minta konfirmasi Kas. Lihat [03-database.md](03-database.md).
 23. Alamat customer dibuat tidak wajib (di form dan di server). Data lama tidak berubah.
 24. Backup database (`pg_dump`) ditambahkan sebagai langkah wajib sebelum migrasi di `DEPLOY.md`.
+25. Penomoran versi dan catatan versi di website (halaman Versi). Setiap perubahan wajib menaikkan versi dan mencatatnya. Lihat [08-aturan-kerja.md](08-aturan-kerja.md).
 
 Revisi yang sudah dikerjakan tercatat di [07-status-dan-backlog.md](07-status-dan-backlog.md).

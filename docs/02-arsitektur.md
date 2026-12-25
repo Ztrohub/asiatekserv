@@ -21,11 +21,11 @@ asiatekserv/
 │  ├─ env.d.ts                Tipe App.Locals.user
 │  ├─ layouts/Layout.astro    Sidebar, tombol tema, tombol keluar, drawer mobile
 │  ├─ styles/global.css       Semua gaya
-│  ├─ lib/                    Logika server (lihat tabel di bawah)
+│  ├─ lib/                    Logika server (lihat tabel di bawah), termasuk changelog.ts (versi)
 │  ├─ scripts/                Logika klien (ui.ts, crud.ts, pekerjaan.ts)
 │  └─ pages/
 │     ├─ login.astro, index.astro (dashboard), pekerja.astro, customer.astro,
-│     │  tipe-pekerjaan.astro, jabatan.astro
+│     │  tipe-pekerjaan.astro, jabatan.astro, versi.astro (catatan versi)
 │     └─ api/                 Endpoint JSON (lihat 04-api.md)
 ├─ Dockerfile, docker-compose.yml, .dockerignore
 ├─ .env.example (dev), .env.production.example (produksi)
@@ -44,6 +44,7 @@ asiatekserv/
 | `jabatan.ts` | Jabatan: list, create (warna acak, urutan terakhir), update, remove, reorder. |
 | `pekerja.ts` | Pekerja: list (`?non_admin=1`, urut urutan jabatan lalu nama), create, update, remove. |
 | `pekerjaan.ts` | Pekerjaan: parse, aturan status, list, create, update, soft delete. |
+| `changelog.ts` | Sumber tunggal versi (`APP_VERSION`) dan catatan versi yang tampil di halaman Versi. |
 
 `middleware.ts` menaruh `ctx.locals.user` berisi `id, nama, username, jabatan_nama, is_admin`.
 

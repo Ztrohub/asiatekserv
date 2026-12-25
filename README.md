@@ -15,6 +15,10 @@ Website untuk mencatat pekerjaan service. Dibangun dengan **Astro 5** (SSR, adap
 
 Dokumentasi lengkap (kebutuhan, arsitektur, database, API, UI, deploy, dan backlog) ada di folder [`docs/`](docs/README.md).
 
+## Versi
+
+Versi saat ini tertulis di `package.json` dan `src/lib/changelog.ts`. Riwayat perubahan tampil di website, menu **Versi** di bagian bawah sidebar.
+
 ## Persiapan (pengembangan)
 
 1. Node.js 22 (atau 20 ke atas).

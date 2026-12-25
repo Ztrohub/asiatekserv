@@ -1,5 +1,10 @@
 # 7. Status, keputusan, dan backlog
 
+## Versi
+
+- Versi saat ini **1.1.0** (25 Desember 2026). Catatan lengkap ada di halaman Versi dan `src/lib/changelog.ts`.
+- Setiap perubahan baru wajib menaikkan versi dan mencatat di `changelog.ts`.
+
 ## Sudah selesai (per 24 Desember 2026)
 
 - Skema, migrasi, dan akun awal.

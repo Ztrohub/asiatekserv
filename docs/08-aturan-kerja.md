@@ -14,6 +14,14 @@
 - Backup `pg_dump` sebelum migrasi produksi.
 - Lebih detail: [03-database.md](03-database.md).
 
+## Versi aplikasi (WAJIB, setiap perubahan)
+
+- Setiap ada perubahan, **naikkan versi** dan **catat** di `src/lib/changelog.ts` (entri baru di paling atas, judul singkat, daftar item).
+- Samakan `version` di `package.json` dengan entri teratas di `changelog.ts`.
+- Aturan naik versi: **MAJOR** untuk perubahan besar yang tidak kompatibel, **MINOR** untuk fitur atau perubahan perilaku yang berarti, **PATCH** untuk perbaikan kecil dan penyesuaian tampilan.
+- Catatan tampil di website: menu **Versi** di bagian bawah sidebar (`/versi`). Versi di sidebar diambil otomatis dari `changelog.ts`.
+- Versi saat ini: **1.1.0** (versi 1.0.0 adalah rilis awal, commit `63ce8ad`).
+
 ## Pemeliharaan dokumentasi (WAJIB)
 
 - Setiap selesai satu perubahan (kode, struktur database, deploy, atau perilaku), **perbarui folder `docs/` pada bagian yang terdampak**: `01` (kebutuhan dan revisi), `02` (struktur), `03` (database), `04` (API), `05` (UI), `06` (deploy), `07` (status dan backlog), `08` (aturan).

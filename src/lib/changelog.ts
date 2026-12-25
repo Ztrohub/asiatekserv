@@ -1,0 +1,41 @@
+// Catatan versi aplikasi. SATU-SATUNYA sumber versi: APP_VERSION diambil dari entri paling atas.
+// Aturan: setiap ada perubahan, tambahkan entri baru di paling atas dan naikkan versi di package.json.
+//   - MAJOR: perubahan besar yang tidak kompatibel (misalnya struktur data berubah total).
+//   - MINOR: fitur baru atau perubahan perilaku yang berarti.
+//   - PATCH: perbaikan kecil dan penyesuaian tampilan.
+
+export type ChangeEntry = {
+  version: string;
+  date: string; // YYYY-MM-DD
+  title: string;
+  items: string[];
+};
+
+export const CHANGELOG: ChangeEntry[] = [
+  {
+    version: '1.1.0',
+    date: '2026-12-25',
+    title: 'Versi tercatat, alamat opsional, dan deploy',
+    items: [
+      'Ditambahkan penomoran versi dan catatan versi ini (halaman Versi, dari menu bawah sidebar).',
+      'Alamat customer tidak wajib lagi, baik di form customer maupun di form pekerjaan.',
+      'Panduan deploy (DEPLOY.md) berisi langkah backup database wajib sebelum migrasi.',
+      'Ditambahkan Dockerfile dan docker-compose untuk menjalankan web saja (database terpisah).',
+      'README dan folder docs/ diperbarui.',
+    ],
+  },
+  {
+    version: '1.0.0',
+    date: '2026-12-24',
+    title: 'Rilis awal',
+    items: [
+      'Login, sesi, dan pembatasan akses admin dan pekerja.',
+      'Dashboard pekerjaan dengan kartu ringkasan, filter, pencarian, dan tabel responsif.',
+      'Master pekerja, customer, tipe pekerjaan, dan jabatan (warna acak dan urutan drag).',
+      'Status pekerjaan (draft, dijadwalkan, selesai, problem, dibatalkan), hapus lunak, dan pembayaran.',
+      'Popup form, konfirmasi, tema light dan dark, serta sidebar mobile.',
+    ],
+  },
+];
+
+export const APP_VERSION = CHANGELOG[0].version;

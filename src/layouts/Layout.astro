@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { APP_VERSION } from '../lib/changelog';
 
 interface Props {
   title: string;
@@ -74,6 +75,7 @@ const initials = (user?.nama ?? '').split(' ').map((s) => s[0]).join('').slice(0
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Keluar
             </button>
+            <a href="/versi" class="version-link">Versi v{APP_VERSION}</a>
           </div>
         </aside>
       )}
