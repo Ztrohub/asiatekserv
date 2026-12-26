@@ -474,17 +474,19 @@ ul.dtr-details li span.dtr-data { overflow-wrap: anywhere; }
 .report-paper .rp-head { margin-bottom: 0.9rem; }
 .report-paper .rp-head h2 { margin: 0 0 0.3rem; font-size: 1.15rem; }
 .report-paper .muted { color: #555; }
-.report-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-.report-table th, .report-table td { padding: 0.35rem 0.5rem; border-bottom: 1px solid #e4e4e7; text-align: left; vertical-align: top; }
-.report-table thead th { border-bottom: 2px solid #111; font-weight: 700; }
-.report-table .num { text-align: right; white-space: nowrap; }
-.report-table tr.rp-job td { padding-top: 0.6rem; font-weight: 600; border-bottom: none; }
-.report-table tr.rp-detail td { border-bottom: 1px solid #e4e4e7; padding-top: 0.15rem; padding-bottom: 0.15rem; }
-.report-table tbody.rp-group + tbody.rp-group { border-top: 2px solid #52525b; }
-.report-table tbody.rp-alt { background: #f4f4f5; }
-.report-table tfoot td { border-top: 2px solid #111; font-weight: 700; padding-top: 0.6rem; }
-.report-table .report-empty { text-align: center; color: #555; padding: 1rem; }
-.report-paper .table-wrap { overflow-x: auto; }
+.report-paper .report-empty { text-align: center; color: #555; padding: 1rem; }
+.rp-group { padding: 0.6rem 0.5rem 0.8rem; border-top: 2px solid #52525b; }
+.rp-group.rp-alt { background: #f1f1f3; }
+.rp-trx { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin-bottom: 0.4rem; font-size: 0.95rem; }
+.rp-trx strong { font-weight: 700; }
+.rp-tag { border: 1px solid #a1a1aa; border-radius: 4px; padding: 0 0.4rem; font-size: 0.8rem; color: #333; }
+.rp-lines { border-collapse: collapse; width: auto; min-width: 24rem; font-size: 0.9rem; }
+.rp-lines th, .rp-lines td { padding: 0.18rem 0; border-bottom: 1px solid #e4e4e7; text-align: left; vertical-align: top; }
+.rp-lines td:first-child, .rp-lines th:first-child { padding-right: 2rem; }
+.rp-lines td.num, .rp-lines th.num { text-align: right; white-space: nowrap; padding-left: 1.5rem; }
+.rp-lines thead th { font-weight: 600; color: #555; border-bottom: 1px solid #a1a1aa; }
+.rp-grand { margin-top: 0.4rem; border-top: 2px solid #111; }
+.rp-grand td { font-weight: 700; border-bottom: none; }
 @media print {
   .sidebar, .menu-btn, .sb-show, .no-print, #toasts { display: none !important; }
   .app { display: block !important; }

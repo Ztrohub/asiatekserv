@@ -13,6 +13,15 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.5.6',
+    date: '2026-12-26',
+    title: 'Tata letak detail di Report',
+    items: [
+      'Di Report, informasi transaksi (tanggal, customer, deskripsi, status, bayar) sekarang berada di kepala tiap transaksi, bukan di kolom.',
+      'Rincian (keterangan, harga pokok, pendapatan) dibuat dalam tabel kecil, sehingga nama barang dan harganya berdekatan.',
+    ],
+  },
+  {
     version: '1.5.5',
     date: '2026-12-26',
     title: 'Report: default bulan ini dan garis per transaksi',

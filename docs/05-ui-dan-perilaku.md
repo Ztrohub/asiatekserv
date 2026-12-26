@@ -73,6 +73,6 @@
 - Halaman `/report`, hanya admin (menu Report di sidebar). Non-admin yang membuka akan diarahkan ke dashboard.
 - Filter sama dengan dashboard: pekerja lewat kolom pencarian (wajib dipilih), dan tanggal lewat popup Tanggal dijadwalkan (Hari ini, Bulan ini, Bulan lalu, Semua tanggal, Terapkan). Default: bulan ini. Laporan langsung diperbarui saat filter diganti.
 - Ringkasan di atas: jumlah pekerjaan, total nilai pekerjaan, dan total belum bayar.
-- Laporan: satu blok per pekerjaan (garis tebal memisahkan transaksi, selang-seling warna latar) (tanggal dd/mm/yyyy, customer, deskripsi, status, bayar). Di bawahnya rincian: biaya service, lalu tiap barang dengan kolom harga pokok dan pendapatan. Baris Total di paling bawah.
+- Laporan: tiap transaksi punya blok sendiri. Informasi transaksi (tanggal dd/mm/yyyy, customer, deskripsi, status, bayar) ada di kepala blok. Rincian (biaya service dan tiap barang, dengan harga pokok dan pendapatan) ada dalam tabel kecil. Baris Total di paling bawah. Garis tebal memisahkan transaksi, dan latar selang-seling.
 - Pilihan pekerja dan tanggal ada dalam satu baris bersama tombol Cetak (biru, ikon printer). Tombol Cetak menyembunyikan sidebar dan filter, lalu membuka dialog cetak.
 - Menu Report ada di sidebar tepat di bawah Dashboard Pekerjaan.

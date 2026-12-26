@@ -21,65 +21,44 @@ function rangeLabel(from: string, to: string): string {
 const num = (n: number | null) => (n === null ? '' : fmtMoney(n));
 
 function renderReport(data: any): string {
-  const groups: string[] = [];
-  if (!data.baris.length) {
-    groups.push(`<tbody><tr><td colspan="7" class="report-empty">Tidak ada pekerjaan pada rentang tanggal ini.</td></tr></tbody>`);
-  }
-  // Satu tbody per transaksi: garis tebal memisahkan transaksi, garis tipis untuk tiap detail.
-  // Transaksi selang-seling diberi latar berbeda agar mudah dibaca.
-  data.baris.forEach((b: any, i: number) => {
-    const rows: string[] = [];
-    rows.push(`
-      <tr class="rp-job">
-        <td>${esc(fmtTgl(b.tanggal))}</td>
-        <td>${esc(b.customer_nama)}</td>
-        <td>${esc(b.deskripsi ?? '')}</td>
-        <td>${esc(STATUS_LABEL[b.status] ?? b.status)}</td>
-        <td>${esc(BAYAR_LABEL[b.status_pembayaran] ?? b.status_pembayaran)}</td>
-        <td colspan="2"></td>
-      </tr>`);
-    rows.push(`
-      <tr class="rp-detail">
-        <td colspan="5">Biaya service</td>
-        <td class="num"></td>
-        <td class="num">${num(b.biaya_service)}</td>
-      </tr>`);
-    for (const x of b.barang) {
-      rows.push(`
-      <tr class="rp-detail">
-        <td colspan="5">${esc(x.nama)}</td>
-        <td class="num">${num(x.pokok)}</td>
-        <td class="num">${num(x.pendapatan)}</td>
-      </tr>`);
-    }
-    groups.push(`<tbody class="rp-group${i % 2 ? ' rp-alt' : ''}">${rows.join('')}</tbody>`);
-  });
-  const t = data.total;
   const periode = rangeLabel(data.dari ?? '', data.sampai ?? '');
-  return `
+  const head = `
     <header class="rp-head">
       <h2>Laporan Pekerjaan</h2>
       <div><strong>${esc(data.pekerja.nama)}</strong></div>
       <div class="muted">Periode ${esc(periode)}</div>
-    </header>
-    <div class="table-wrap">
-      <table class="report-table">
-        <thead>
-          <tr>
-            <th>Tanggal</th><th>Customer</th><th>Deskripsi pekerjaan</th><th>Status</th><th>Bayar</th>
-            <th class="num">Harga pokok</th><th class="num">Pendapatan</th>
-          </tr>
-        </thead>
-        ${groups.join('')}
-        <tfoot>
-          <tr>
-            <td colspan="5">Total</td>
-            <td class="num">${num(t.pokok)}</td>
-            <td class="num">${num(t.pendapatan)}</td>
-          </tr>
-        </tfoot>
+    </header>`;
+  if (!data.baris.length) return head + `<p class="report-empty">Tidak ada pekerjaan pada rentang tanggal ini.</p>`;
+
+  // Tiap transaksi: informasi transaksi di kepala blok, lalu tabel kecil berisi rincian.
+  // Kolom angka dekat dengan keterangan. Transaksi selang-seling diberi latar berbeda.
+  const blocks = data.baris.map((b: any, i: number) => {
+    const lines: string[] = [
+      `<tr><td>Biaya service</td><td class="num"></td><td class="num">${num(b.biaya_service)}</td></tr>`,
+    ];
+    for (const x of b.barang) {
+      lines.push(`<tr><td>${esc(x.nama)}</td><td class="num">${num(x.pokok)}</td><td class="num">${num(x.pendapatan)}</td></tr>`);
+    }
+    return `
+    <section class="rp-group${i % 2 ? ' rp-alt' : ''}">
+      <div class="rp-trx">
+        <strong>${esc(fmtTgl(b.tanggal))}</strong>
+        <span>${esc(b.customer_nama)}</span>
+        <span>${esc(b.deskripsi ?? '')}</span>
+        <span class="rp-tag">${esc(STATUS_LABEL[b.status] ?? b.status)}</span>
+        <span class="rp-tag">${esc(BAYAR_LABEL[b.status_pembayaran] ?? b.status_pembayaran)}</span>
+      </div>
+      <table class="rp-lines">
+        <thead><tr><th>Keterangan</th><th class="num">Harga pokok</th><th class="num">Pendapatan</th></tr></thead>
+        <tbody>${lines.join('')}</tbody>
       </table>
-    </div>`;
+    </section>`;
+  });
+  const t = data.total;
+  return head + blocks.join('') + `
+    <table class="rp-lines rp-grand">
+      <tbody><tr><td>Total</td><td class="num">${num(t.pokok)}</td><td class="num">${num(t.pendapatan)}</td></tr></tbody>
+    </table>`;
 }
 
 export function mountReport() {
