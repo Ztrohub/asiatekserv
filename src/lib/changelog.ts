@@ -13,6 +13,16 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.5.13',
+    date: '2026-12-26',
+    title: 'Report: kepala transaksi lebih rapat',
+    items: [
+      'Baris kepala tiap transaksi di Report (tanggal - nama, deskripsi, status - bayar) dibuat lebih rapat. Rincian tidak berubah.',
+      'Status dan status bayar ditulis huruf kapital dan tebal. Ukurannya tidak lebih besar dari baris tanggal - nama.',
+      'Status diberi warna sesuai statusnya: dijadwalkan biru, selesai hijau, problem merah.',
+    ],
+  },
+  {
     version: '1.5.12',
     date: '2026-12-26',
     title: 'Report: kartu laporan setengah halaman',

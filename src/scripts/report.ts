@@ -47,7 +47,7 @@ function renderReport(data: any): string {
     <tbody class="rp-group${i % 2 ? ' rp-alt' : ''}">
       <tr class="rp-cust"><td colspan="3">${esc(fmtTgl(b.tanggal))} - ${esc(b.customer_nama)}</td></tr>
       <tr class="rp-desc"><td colspan="3">${esc(b.deskripsi ?? '')}</td></tr>
-      <tr class="rp-meta"><td colspan="3">${esc((STATUS_LABEL[b.status] ?? b.status).toLowerCase())} - ${bayar}</td></tr>
+      <tr class="rp-meta"><td colspan="3"><span class="rp-st rp-st-${esc(b.status)}">${esc(STATUS_LABEL[b.status] ?? b.status)}</span> - ${bayar}</td></tr>
       ${detail.join('')}
       <tr class="rp-sub"><td>Subtotal</td><td class="num">${num(b.pokok)}</td><td class="num">${num(b.pendapatan)}</td></tr>
     </tbody>`;

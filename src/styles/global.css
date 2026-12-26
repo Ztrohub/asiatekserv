@@ -482,9 +482,14 @@ ul.dtr-details li span.dtr-data { overflow-wrap: anywhere; }
 .rp-table .num { text-align: right; width: 1%; white-space: nowrap; padding-left: 1.5rem; }
 .rp-group { border-top: 2px solid #52525b; }
 .rp-group.rp-alt td { background: #f5f5f7; }
-.rp-cust td { padding-top: 0.7rem; font-size: 19px; font-weight: 700; }
+.rp-cust td { padding-top: 0.5rem; padding-bottom: 0; font-size: 19px; font-weight: 700; }
+.rp-desc td { padding-top: 0; padding-bottom: 0; }
 .rp-no { color: #52525b; margin-right: 0.25rem; }
-.rp-meta td { font-size: 14px; color: #52525b; padding-top: 0.2rem; padding-bottom: 0.5rem; }
+.rp-meta td { padding-top: 0.1rem; padding-bottom: 0.4rem; font-size: 17px; font-weight: 700; text-transform: uppercase; color: #52525b; }
+.rp-st-dijadwalkan { color: #1d4ed8; }
+.rp-st-selesai { color: #15803d; }
+.rp-st-problem { color: #b91c1c; }
+.rp-st-dibatalkan, .rp-st-draft, .rp-st-dihapus { color: #52525b; }
 .rp-bayar { display: inline-block; border-radius: 4px; padding: 0 0.45rem; font-weight: 600; }
 .rp-lunas { background: #dcfce7; color: #166534; }
 .rp-belum { background: #fef9c3; color: #854d0e; }

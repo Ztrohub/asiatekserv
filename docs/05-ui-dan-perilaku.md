@@ -74,6 +74,6 @@
 - Filter sama dengan dashboard: pekerja lewat kolom pencarian (wajib dipilih), dan tanggal lewat popup Tanggal dijadwalkan (Hari ini, Bulan ini, Bulan lalu, Semua tanggal, Terapkan). Default: bulan ini. Laporan langsung diperbarui saat filter diganti.
 - Ringkasan di atas: jumlah pekerjaan, total nilai pekerjaan, dan total belum bayar.
 - Judul, filter, dan ringkasan Report selebar halaman seperti halaman lain, dalam satu kartu. Laporan berada di kartu sendiri di bawahnya, di tengah, lebarnya setengah halaman (selebar layar di HP).
-- Laporan: satu tabel dengan satu header (Keterangan, Harga pokok, Pendapatan). Tiap transaksi: baris judul "tanggal - nama customer", deskripsi, baris "status - status bayar" (Lunas hijau, Belum Bayar kuning), rincian menjorok, lalu Subtotal. Baris TOTAL di paling bawah. Garis dua pixel memisahkan transaksi.
+- Laporan: satu tabel dengan satu header (Keterangan, Harga pokok, Pendapatan). Tiap transaksi: baris judul "tanggal - nama customer" (dirapatkan), deskripsi, baris "STATUS - STATUS BAYAR" dalam huruf kapital tebal, ukuran tidak lebih besar dari judul, status berwarna sesuai statusnya. Rincian menjorok, lalu Subtotal. Baris TOTAL di paling bawah.
 - Pilihan pekerja dan tanggal ada dalam satu baris bersama tombol Cetak (biru, ikon printer). Tombol Cetak menyembunyikan sidebar dan filter, lalu membuka dialog cetak.
 - Menu Report ada di sidebar tepat di bawah Dashboard Pekerjaan.
