@@ -13,6 +13,14 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.5.12',
+    date: '2026-12-26',
+    title: 'Report: kartu laporan setengah halaman',
+    items: [
+      'Kartu laporan di Report dilebarkan menjadi setengah lebar halaman dan berada di tengah. Di HP tetap selebar layar.',
+    ],
+  },
+  {
     version: '1.5.11',
     date: '2026-12-26',
     title: 'Report: laporan dalam kartu sendiri',

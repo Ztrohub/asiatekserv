@@ -470,13 +470,13 @@ ul.dtr-details li span.dtr-data { overflow-wrap: anywhere; }
 /* ---------- Report pekerja ---------- */
 .report-print { flex: 0 0 auto !important; min-width: 0 !important; }
 .report-print .btn { width: 100%; }
-/* Bagian laporan rata kiri, lebarnya sesuai isi */
-.report-paper { background: #fff; color: #111; border: 1px solid #d4d4d8; width: fit-content; max-width: 100%; margin-top: 1rem; padding: 1rem 1.2rem; border-radius: var(--radius); box-shadow: var(--shadow); }
+/* Kartu laporan setengah lebar halaman, di tengah. Di HP selebar layar. */
+.report-paper { background: #fff; color: #111; border: 1px solid #d4d4d8; width: 50%; max-width: 100%; margin: 1rem auto 0; overflow-x: auto; padding: 1rem 1.2rem; border-radius: var(--radius); box-shadow: var(--shadow); }
 .report-paper .rp-head { margin-bottom: 0.9rem; }
 .report-paper .rp-head h2 { margin: 0 0 0.3rem; font-size: 1.15rem; }
 .report-paper .muted { color: #555; }
 .report-paper .report-empty { text-align: center; color: #555; padding: 1rem; }
-.rp-table { width: auto; border-collapse: collapse; font-size: 16px; }
+.rp-table { width: 100%; border-collapse: collapse; font-size: 16px; }
 .rp-table th, .rp-table td { padding: 0.3rem 0.5rem; text-align: left; vertical-align: middle; }
 .rp-table thead th { font-weight: 700; border-bottom: 2px solid #111; }
 .rp-table .num { text-align: right; width: 1%; white-space: nowrap; padding-left: 1.5rem; }
@@ -492,6 +492,9 @@ ul.dtr-details li span.dtr-data { overflow-wrap: anywhere; }
 .rp-detail td:first-child { padding-left: 28px; }
 .rp-group .rp-sub td { font-weight: 700; background: #ececef; border-top: 1px solid #a1a1aa; }
 .rp-table tfoot td { font-size: 18px; font-weight: 700; border-top: 2px solid #111; padding-top: 0.6rem; }
+@media (max-width: 767px) {
+  .report-paper { width: 100%; }
+}
 @media print {
   .sidebar, .menu-btn, .sb-show, .no-print, #toasts { display: none !important; }
   .app { display: block !important; }
