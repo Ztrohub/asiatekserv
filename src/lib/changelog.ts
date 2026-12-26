@@ -13,6 +13,14 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.5.9',
+    date: '2026-12-26',
+    title: 'Report: lebar halaman seperti kertas',
+    items: [
+      'Halaman Report (filter, ringkasan, dan laporan) dibuat selebar kertas dan berada di tengah layar, tidak lagi selebar layar. Nama rincian jadi lebih dekat dengan angkanya.',
+    ],
+  },
+  {
     version: '1.5.8',
     date: '2026-12-26',
     title: 'Report: tanggal dan status di header transaksi',

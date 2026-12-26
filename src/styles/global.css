@@ -468,6 +468,8 @@ ul.dtr-details li span.dtr-data { overflow-wrap: anywhere; }
 }
 
 /* ---------- Report pekerja ---------- */
+/* Halaman report dibuat selebar kertas dan di tengah layar */
+.report-page { max-width: 46rem; margin: 0 auto; }
 .report-print { flex: 0 0 auto !important; min-width: 0 !important; }
 .report-print .btn { width: 100%; }
 .report-paper { background: #fff; color: #111; border: 1px solid #d4d4d8; }
