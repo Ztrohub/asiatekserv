@@ -51,7 +51,7 @@
 
 1. **Sesi kedaluwarsa**: sesi kedaluwarsa tidak dibersihkan dari tabel (hanya diabaikan saat cek).
 2. **Ganti password pekerja sendiri**: belum ada menu bagi pekerja non-admin untuk ganti password.
-3. **Laporan**: belum ada. Hanya dashboard.
+3. **Laporan**: menu Report (admin) sudah ada sejak v1.5.0, dengan filter pekerja dan rentang tanggal. Belum ada ekspor file (PDF/Excel).
 4. **Hosting produksi**: belum dijalankan. Kas menunda keputusan HTTPS dan domain.
 
 ## Riwayat revisi penting

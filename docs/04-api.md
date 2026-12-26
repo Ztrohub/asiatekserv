@@ -78,3 +78,13 @@ Validasi di server: customer dan tipe wajib, deskripsi wajib, status dan pembaya
 ## Format error
 
 Semua error berbentuk `{"error": "pesan"}` dengan status HTTP yang sesuai.
+
+## Report (admin, sejak v1.5.0)
+
+| Method | Path | Catatan |
+| --- | --- | --- |
+| GET | `/api/report?pekerja_id=&dari=YYYY-MM-DD&sampai=YYYY-MM-DD` | Pekerjaan pekerja pada rentang `jadwal_at` (inklusif). Tanpa `draft`, `dihapus`, dan `dibatalkan`. 400 jika parameter tidak valid, 404 jika pekerja tidak ada. |
+
+Balasan: `pekerja {id, nama}`, `dari`, `sampai`, `ringkasan {jumlah_pekerjaan, total_nilai, total_belum_bayar}`, `baris` (tiap pekerjaan: `tanggal, customer_nama, deskripsi, status, status_pembayaran, biaya_service, barang[], pokok, pendapatan, nilai`), dan `total {pokok, pendapatan}`.
+- `pokok` = jumlah harga barang. `pendapatan` = biaya service + biaya tambahan per barang. `nilai` = yang dibayar pelanggan (service + harga + biaya tambahan barang).
+- `total_belum_bayar` = jumlah `nilai` pekerjaan berstatus `belum_bayar`.

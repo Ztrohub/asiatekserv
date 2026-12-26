@@ -8,10 +8,12 @@ const ADMIN_PREFIXES = [
   '/customer',
   '/tipe-pekerjaan',
   '/jabatan',
+  '/report',
   '/api/pekerja',
   '/api/customer',
   '/api/tipe-pekerjaan',
   '/api/jabatan',
+  '/api/report',
 ];
 
 const isUnder = (path: string, prefix: string) => path === prefix || path.startsWith(prefix + '/');

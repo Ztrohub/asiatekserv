@@ -466,3 +466,29 @@ ul.dtr-details li span.dtr-data { overflow-wrap: anywhere; }
   html.sb-hidden .app > .main { grid-column: 1; padding-left: 4.5rem; }
   html.sb-hidden .sb-show { display: inline-flex; position: fixed; top: 0.9rem; left: 0.9rem; z-index: 30; }
 }
+
+/* ---------- Report pekerja ---------- */
+.report-filter { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; align-items: end; margin-bottom: 1rem; }
+.report-filter .field label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.3rem; }
+.report-actions { display: flex; gap: 0.5rem; }
+.report-paper { background: #fff; color: #111; border: 1px solid #d4d4d8; }
+.report-paper .rp-head { margin-bottom: 0.9rem; }
+.report-paper .rp-head h2 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+.report-paper .muted { color: #555; }
+.report-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.report-table th, .report-table td { padding: 0.35rem 0.5rem; border-bottom: 1px solid #e4e4e7; text-align: left; vertical-align: top; }
+.report-table thead th { border-bottom: 2px solid #111; font-weight: 700; }
+.report-table .num { text-align: right; white-space: nowrap; }
+.report-table tr.rp-job td { padding-top: 0.8rem; font-weight: 600; border-bottom: none; }
+.report-table tr.rp-detail td { border-bottom: none; padding-top: 0.15rem; padding-bottom: 0.15rem; }
+.report-table tr.rp-detail:last-of-type td { border-bottom: 1px solid #e4e4e7; }
+.report-table tfoot td { border-top: 2px solid #111; font-weight: 700; padding-top: 0.6rem; }
+.report-table .report-empty { text-align: center; color: #555; padding: 1rem; }
+.report-paper .table-wrap { overflow-x: auto; }
+@media print {
+  .sidebar, .menu-btn, .sb-show, .no-print, #toasts { display: none !important; }
+  .app { display: block !important; }
+  .main { padding: 0 !important; }
+  body { background: #fff !important; }
+  .report-paper { border: none; box-shadow: none; }
+}

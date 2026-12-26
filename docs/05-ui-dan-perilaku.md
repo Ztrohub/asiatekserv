@@ -67,3 +67,11 @@
 
 - Setiap jabatan punya warna acak tersimpan (palet 12 warna di `migrate.mjs` dan `jabatan.ts`). Admin selalu `#ef4444`.
 - Chip pekerja: `background: color-mix(var(--c) 22%)`, border `var(--c)`. Di mobile berbentuk kotak kecil (radius 4px).
+
+## Report (admin, sejak v1.5.0)
+
+- Halaman `/report`, hanya admin (menu Report di sidebar). Non-admin yang membuka akan diarahkan ke dashboard.
+- Filter: pekerja (wajib), tanggal dari dan sampai (default: awal bulan ini sampai hari ini). Laporan dimuat saat pekerja pertama dipilih.
+- Ringkasan di atas: jumlah pekerjaan, total nilai pekerjaan, dan total belum bayar.
+- Laporan: satu baris per pekerjaan (tanggal dd/mm/yyyy, customer, deskripsi, status, bayar). Di bawahnya rincian: biaya service, lalu tiap barang dengan kolom harga pokok dan pendapatan. Baris Total di paling bawah.
+- Tombol Cetak menyembunyikan sidebar dan filter, lalu membuka dialog cetak.

@@ -13,6 +13,18 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.5.0',
+    date: '2026-12-26',
+    title: 'Report pekerja untuk admin',
+    items: [
+      'Menu Report baru (khusus admin). Admin memilih pekerja dan rentang tanggal jadwal, lalu melihat ringkasan: jumlah pekerjaan, total nilai pekerjaan, dan total belum bayar.',
+      'Laporan menampilkan tiap pekerjaan (tanggal dd/mm/yyyy, customer, deskripsi, status, status bayar). Di bawahnya ada rincian: biaya service dan biaya tambahan per barang, dengan kolom harga pokok dan pendapatan.',
+      'Total harga pokok dan total pendapatan (biaya service + biaya tambahan barang) dihitung di baris paling bawah. Pekerjaan draft, dihapus, dan dibatalkan tidak dihitung.',
+      'Tombol Cetak membuka tampilan laporan yang rapi untuk dicetak.',
+      'Database: tidak ada perubahan struktur. Data lama tidak berubah.',
+    ],
+  },
+  {
     version: '1.4.1',
     date: '2026-12-26',
     title: 'Tata letak kolom biaya tambahan',
