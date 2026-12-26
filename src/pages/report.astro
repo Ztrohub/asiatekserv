@@ -5,33 +5,32 @@ import Layout from '../layouts/Layout.astro';
 <Layout title="Report Pekerja" active="/report">
   <section class="page-head no-print">
     <h1>Report Pekerja</h1>
-    <p class="muted">Pilih pekerja dan rentang tanggal jadwal pekerjaan.</p>
+    <p class="muted">Pilih pekerja dan rentang tanggal jadwal, sama seperti filter di dashboard.</p>
   </section>
-  <div class="card no-print report-filter">
-    <div class="field">
-      <label for="rp-pekerja">Pekerja <span class="req">*</span></label>
-      <select id="rp-pekerja" class="input"></select>
-    </div>
-    <div class="field">
-      <label for="rp-dari">Dari tanggal</label>
-      <input id="rp-dari" type="date" class="input">
-    </div>
-    <div class="field">
-      <label for="rp-sampai">Sampai tanggal</label>
-      <input id="rp-sampai" type="date" class="input">
-    </div>
-    <div class="report-actions">
-      <button type="button" class="btn btn-primary" id="rp-tampil">Tampilkan</button>
+  <div class="card" id="rp-card">
+    <div class="toolbar no-print">
+      <span class="spacer"></span>
       <button type="button" class="btn btn-ghost" id="rp-cetak">Cetak</button>
     </div>
+    <div class="filters no-print">
+      <div class="f"><label>Pekerja</label><div class="combo" data-combo-pekerja>
+        <input type="hidden" value="">
+        <input class="input combo-input" type="text" autocomplete="off" placeholder="Cari pekerja..." data-combo-input>
+        <span class="combo-caret">▼</span>
+        <div class="combo-list hidden" data-combo-list></div>
+      </div></div>
+      <div class="f"><label>Tanggal dijadwalkan</label>
+        <button class="input" type="button" data-range style="text-align:left"></button></div>
+    </div>
+    <p class="muted no-print" id="rp-hint">Pilih pekerja untuk melihat report.</p>
+    <div id="rp-ringkasan" class="kpis no-print" hidden>
+      <div class="kpi"><div class="kpi-label">Jumlah pekerjaan</div><div class="kpi-value" id="rp-jumlah">0</div></div>
+      <div class="kpi"><div class="kpi-label">Total nilai pekerjaan</div><div class="kpi-value" id="rp-nilai">Rp 0</div></div>
+      <div class="kpi k-danger"><div class="kpi-label">Total belum bayar</div><div class="kpi-value" id="rp-belum">Rp 0</div></div>
+    </div>
+    <p class="form-error" id="rp-error" hidden></p>
+    <div class="report-paper" id="rp-report" hidden></div>
   </div>
-  <p class="form-error" id="rp-error" hidden></p>
-  <div id="rp-ringkasan" class="kpis no-print" hidden>
-    <div class="kpi"><div class="kpi-label">Jumlah pekerjaan</div><div class="kpi-value" id="rp-jumlah">0</div></div>
-    <div class="kpi"><div class="kpi-label">Total nilai pekerjaan</div><div class="kpi-value" id="rp-nilai">Rp 0</div></div>
-    <div class="kpi k-danger"><div class="kpi-label">Total belum bayar</div><div class="kpi-value" id="rp-belum">Rp 0</div></div>
-  </div>
-  <div class="card report-paper" id="rp-report" hidden></div>
 </Layout>
 
 <script>

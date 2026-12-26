@@ -13,15 +13,27 @@ export async function listReport(ctx: APIContext) {
   if (!ctx.locals.user!.is_admin) return errJson('Hanya admin yang dapat membuka report', 403);
   const sp = ctx.url.searchParams;
   const pekerjaId = toId(sp.get('pekerja_id'));
-  const dari = sp.get('dari') ?? '';
-  const sampai = sp.get('sampai') ?? '';
+  // Tanggal kosong berarti tanpa batas (sama seperti "Semua tanggal" di dashboard)
+  const dari = sp.get('dari') || null;
+  const sampai = sp.get('sampai') || null;
   if (!pekerjaId) return errJson('Pekerja wajib dipilih');
-  if (!DATE_RE.test(dari) || !DATE_RE.test(sampai)) return errJson('Tanggal tidak valid');
-  if (dari > sampai) return errJson('Tanggal awal tidak boleh setelah tanggal akhir');
+  if ((dari && !DATE_RE.test(dari)) || (sampai && !DATE_RE.test(sampai))) return errJson('Tanggal tidak valid');
+  if (dari && sampai && dari > sampai) return errJson('Tanggal awal tidak boleh setelah tanggal akhir');
 
   try {
     const pk = await pool.query('SELECT id, nama FROM pekerja WHERE id = $1', [pekerjaId]);
     if (pk.rowCount === 0) return errJson('Pekerja tidak ditemukan', 404);
+
+    const params: unknown[] = [pekerjaId];
+    let dateSql = '';
+    if (dari) {
+      params.push(dari);
+      dateSql += ` AND p.jadwal_at >= $${params.length}::date`;
+    }
+    if (sampai) {
+      params.push(sampai);
+      dateSql += ` AND p.jadwal_at < ($${params.length}::date + 1)`;
+    }
 
     // Draft, dihapus, dan dibatalkan tidak dihitung dalam report
     const r = await pool.query(
@@ -34,9 +46,9 @@ export async function listReport(ctx: APIContext) {
        JOIN customer c ON c.id = p.customer_id
        WHERE EXISTS (SELECT 1 FROM pekerjaan_pekerja x WHERE x.pekerjaan_id = p.id AND x.pekerja_id = $1)
          AND p.status NOT IN ('draft', 'dihapus', 'dibatalkan')
-         AND p.jadwal_at >= $2::date AND p.jadwal_at < ($3::date + 1)
+         ${dateSql}
        ORDER BY p.jadwal_at, p.id`,
-      [pekerjaId, dari, sampai]
+      params
     );
 
     let totalPokok = 0;

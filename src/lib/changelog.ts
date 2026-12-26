@@ -13,6 +13,16 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.5.1',
+    date: '2026-12-26',
+    title: 'Filter report sama dengan dashboard',
+    items: [
+      'Pilihan pekerja di Report memakai kolom pencarian seperti di dashboard. Pekerja bisa dicari dengan mengetik nama.',
+      'Rentang tanggal di Report memakai popup yang sama dengan dashboard, lengkap dengan Hari ini dan Semua tanggal. Default-nya hari ini.',
+      'Laporan langsung diperbarui saat pekerja atau tanggal diganti.',
+    ],
+  },
+  {
     version: '1.5.0',
     date: '2026-12-26',
     title: 'Report pekerja untuk admin',

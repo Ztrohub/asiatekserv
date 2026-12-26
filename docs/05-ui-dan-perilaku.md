@@ -71,7 +71,7 @@
 ## Report (admin, sejak v1.5.0)
 
 - Halaman `/report`, hanya admin (menu Report di sidebar). Non-admin yang membuka akan diarahkan ke dashboard.
-- Filter: pekerja (wajib), tanggal dari dan sampai (default: awal bulan ini sampai hari ini). Laporan dimuat saat pekerja pertama dipilih.
+- Filter sama dengan dashboard: pekerja lewat kolom pencarian (wajib dipilih), dan tanggal lewat popup Tanggal dijadwalkan (Hari ini, Semua tanggal, Terapkan). Default: hari ini. Laporan langsung diperbarui saat filter diganti.
 - Ringkasan di atas: jumlah pekerjaan, total nilai pekerjaan, dan total belum bayar.
 - Laporan: satu baris per pekerjaan (tanggal dd/mm/yyyy, customer, deskripsi, status, bayar). Di bawahnya rincian: biaya service, lalu tiap barang dengan kolom harga pokok dan pendapatan. Baris Total di paling bawah.
 - Tombol Cetak menyembunyikan sidebar dan filter, lalu membuka dialog cetak.
