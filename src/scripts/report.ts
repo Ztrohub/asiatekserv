@@ -48,7 +48,7 @@ function renderReport(data: any): string {
       <tr class="rp-cust"><td colspan="3"><div class="rp-cust-line"><span>${esc(fmtTgl(b.tanggal))} - ${esc(b.customer_nama)}</span><span class="rp-meta"><span class="rp-st rp-st-${esc(b.status)}">${esc(STATUS_LABEL[b.status] ?? b.status)}</span> - ${bayar}</span></div></td></tr>
       <tr class="rp-desc"><td colspan="3">${esc(b.deskripsi ?? '')}</td></tr>
       ${detail.join('')}
-      <tr class="rp-sub"><td>Total nilai</td><td class="num" colspan="2">${num(b.pokok + b.pendapatan)}</td></tr>
+      <tr class="rp-sub"><td>Total nilai <strong>${num(b.pokok + b.pendapatan)}</strong></td><td class="num">${num(b.pokok)}</td><td class="num">${num(b.pendapatan)}</td></tr>
     </tbody>`;
   });
   const t = data.total;

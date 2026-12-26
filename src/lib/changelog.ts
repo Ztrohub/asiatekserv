@@ -13,6 +13,14 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.5.19',
+    date: '2026-12-26',
+    title: 'Report: total nilai di kolom Keterangan',
+    items: [
+      'Total nilai tiap transaksi (harga pokok + pendapatan) ditampilkan di kolom Keterangan, di tempat tulisan Subtotal sebelumnya. Angka harga pokok dan pendapatan tetap di kolomnya.',
+    ],
+  },
+  {
     version: '1.5.18',
     date: '2026-12-26',
     title: 'Report: total nilai per transaksi dan total pendapatan',
