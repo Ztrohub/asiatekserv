@@ -13,6 +13,15 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.5.8',
+    date: '2026-12-26',
+    title: 'Report: tanggal dan status di header transaksi',
+    items: [
+      'Di Report, baris judul tiap transaksi sekarang berbentuk "tanggal - nama customer" (contoh: 05/12/2026 - Budi Santoso). Nomor urut dihapus.',
+      'Baris di bawah deskripsi berisi status dan status bayar, contoh: selesai - Belum Bayar.',
+    ],
+  },
+  {
     version: '1.5.7',
     date: '2026-12-26',
     title: 'Report: tampilan tabel selebar layar',

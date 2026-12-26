@@ -73,6 +73,6 @@
 - Halaman `/report`, hanya admin (menu Report di sidebar). Non-admin yang membuka akan diarahkan ke dashboard.
 - Filter sama dengan dashboard: pekerja lewat kolom pencarian (wajib dipilih), dan tanggal lewat popup Tanggal dijadwalkan (Hari ini, Bulan ini, Bulan lalu, Semua tanggal, Terapkan). Default: bulan ini. Laporan langsung diperbarui saat filter diganti.
 - Ringkasan di atas: jumlah pekerjaan, total nilai pekerjaan, dan total belum bayar.
-- Laporan: satu tabel selebar layar dengan satu header (Keterangan, Harga pokok, Pendapatan). Tiap transaksi: nomor dan nama customer, deskripsi, baris tanggal · status · bayar (Lunas hijau, Belum bayar kuning), rincian menjorok, lalu Subtotal. Baris TOTAL di paling bawah. Garis dua pixel memisahkan transaksi.
+- Laporan: satu tabel selebar layar dengan satu header (Keterangan, Harga pokok, Pendapatan). Tiap transaksi: baris judul "tanggal - nama customer", deskripsi, baris "status - status bayar" (Lunas hijau, Belum Bayar kuning), rincian menjorok, lalu Subtotal. Baris TOTAL di paling bawah. Garis dua pixel memisahkan transaksi.
 - Pilihan pekerja dan tanggal ada dalam satu baris bersama tombol Cetak (biru, ikon printer). Tombol Cetak menyembunyikan sidebar dan filter, lalu membuka dialog cetak.
 - Menu Report ada di sidebar tepat di bawah Dashboard Pekerjaan.

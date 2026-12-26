@@ -36,7 +36,7 @@ function renderReport(data: any): string {
     const lunas = b.status_pembayaran !== 'belum_bayar';
     const bayar = lunas
       ? `<span class="rp-bayar rp-lunas">Lunas (${esc(BAYAR_LABEL[b.status_pembayaran] ?? b.status_pembayaran)})</span>`
-      : `<span class="rp-bayar rp-belum">Belum bayar</span>`;
+      : `<span class="rp-bayar rp-belum">Belum Bayar</span>`;
     const detail: string[] = [
       `<tr class="rp-detail"><td>Biaya service</td><td class="num"></td><td class="num">${num(b.biaya_service)}</td></tr>`,
     ];
@@ -45,9 +45,9 @@ function renderReport(data: any): string {
     }
     return `
     <tbody class="rp-group${i % 2 ? ' rp-alt' : ''}">
-      <tr class="rp-cust"><td colspan="3"><span class="rp-no">${i + 1}.</span> ${esc(b.customer_nama)}</td></tr>
+      <tr class="rp-cust"><td colspan="3">${esc(fmtTgl(b.tanggal))} - ${esc(b.customer_nama)}</td></tr>
       <tr class="rp-desc"><td colspan="3">${esc(b.deskripsi ?? '')}</td></tr>
-      <tr class="rp-meta"><td colspan="3">${esc(fmtTgl(b.tanggal))} · ${esc(STATUS_LABEL[b.status] ?? b.status)} · ${bayar}</td></tr>
+      <tr class="rp-meta"><td colspan="3">${esc((STATUS_LABEL[b.status] ?? b.status).toLowerCase())} - ${bayar}</td></tr>
       ${detail.join('')}
       <tr class="rp-sub"><td>Subtotal</td><td class="num">${num(b.pokok)}</td><td class="num">${num(b.pendapatan)}</td></tr>
     </tbody>`;
