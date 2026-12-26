@@ -8,10 +8,6 @@ import Layout from '../layouts/Layout.astro';
     <p class="muted">Pilih pekerja dan rentang tanggal jadwal, sama seperti filter di dashboard.</p>
   </section>
   <div class="card" id="rp-card">
-    <div class="toolbar no-print">
-      <span class="spacer"></span>
-      <button type="button" class="btn btn-ghost" id="rp-cetak">Cetak</button>
-    </div>
     <div class="filters no-print">
       <div class="f"><label>Pekerja</label><div class="combo" data-combo-pekerja>
         <input type="hidden" value="">
@@ -21,6 +17,8 @@ import Layout from '../layouts/Layout.astro';
       </div></div>
       <div class="f"><label>Tanggal dijadwalkan</label>
         <button class="input" type="button" data-range style="text-align:left"></button></div>
+      <div class="f report-print"><label>&nbsp;</label>
+        <button type="button" class="btn btn-primary" id="rp-cetak"><span aria-hidden="true">🖨️</span> Cetak</button></div>
     </div>
     <p class="muted no-print" id="rp-hint">Pilih pekerja untuk melihat report.</p>
     <div id="rp-ringkasan" class="kpis no-print" hidden>

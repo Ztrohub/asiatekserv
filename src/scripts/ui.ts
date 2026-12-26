@@ -537,8 +537,9 @@ export async function openForm(o: {
       if (t.closest('[data-add-barang]')) {
         const row = t.closest('[data-add-barang]')!;
         row.insertAdjacentHTML('beforebegin', barangRow());
-        const inputs = wrap.querySelectorAll<HTMLInputElement>('.barang-row .money-input');
-        bindMoney(inputs[inputs.length - 1]);
+        // Baris baru: pasang pemisah ribuan di harga dan biaya tambahan (keduanya)
+        const rows = wrap.querySelectorAll<HTMLElement>('.barang-row');
+        rows[rows.length - 1].querySelectorAll<HTMLInputElement>('.money-input').forEach(bindMoney);
       } else if (t.closest('[data-del-barang]')) {
         t.closest('.barang-row')!.remove();
       }

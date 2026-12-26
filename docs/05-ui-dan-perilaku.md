@@ -74,4 +74,5 @@
 - Filter sama dengan dashboard: pekerja lewat kolom pencarian (wajib dipilih), dan tanggal lewat popup Tanggal dijadwalkan (Hari ini, Semua tanggal, Terapkan). Default: hari ini. Laporan langsung diperbarui saat filter diganti.
 - Ringkasan di atas: jumlah pekerjaan, total nilai pekerjaan, dan total belum bayar.
 - Laporan: satu baris per pekerjaan (tanggal dd/mm/yyyy, customer, deskripsi, status, bayar). Di bawahnya rincian: biaya service, lalu tiap barang dengan kolom harga pokok dan pendapatan. Baris Total di paling bawah.
-- Tombol Cetak menyembunyikan sidebar dan filter, lalu membuka dialog cetak.
+- Pilihan pekerja dan tanggal ada dalam satu baris bersama tombol Cetak (biru, ikon printer). Tombol Cetak menyembunyikan sidebar dan filter, lalu membuka dialog cetak.
+- Menu Report ada di sidebar tepat di bawah Dashboard Pekerjaan.

@@ -13,6 +13,16 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.5.2',
+    date: '2026-12-26',
+    title: 'Perbaikan form barang dan tata letak Report',
+    items: [
+      'Barang yang ditambah lewat tombol "+ Tambah barang" sekarang memakai pemisah ribuan di kolom harga dan biaya tambahan, sama seperti baris pertama.',
+      'Di Report, pilihan pekerja dan tanggal dijadwalkan sejajar dengan tombol Cetak. Tombol Cetak berwarna dan memakai ikon printer.',
+      'Menu Report dipindah ke bawah Dashboard Pekerjaan di sidebar.',
+    ],
+  },
+  {
     version: '1.5.1',
     date: '2026-12-26',
     title: 'Filter report sama dengan dashboard',
