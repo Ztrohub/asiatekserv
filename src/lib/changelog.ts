@@ -13,6 +13,15 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.5.11',
+    date: '2026-12-26',
+    title: 'Report: laporan dalam kartu sendiri',
+    items: [
+      'Filter dan ringkasan Report tetap dalam satu kartu selebar halaman.',
+      'Laporan pekerjaan berada di kartu tersendiri di bawahnya, rata kiri dan lebarnya mengikuti isi. Area kosong di kanan laporan tidak lagi berwarna putih.',
+    ],
+  },
+  {
     version: '1.5.10',
     date: '2026-12-26',
     title: 'Report: bagian laporan lebih kecil dan rata kiri',

@@ -471,7 +471,7 @@ ul.dtr-details li span.dtr-data { overflow-wrap: anywhere; }
 .report-print { flex: 0 0 auto !important; min-width: 0 !important; }
 .report-print .btn { width: 100%; }
 /* Bagian laporan rata kiri, lebarnya sesuai isi */
-.report-paper { background: #fff; color: #111; border: 1px solid #d4d4d8; width: fit-content; max-width: 100%; }
+.report-paper { background: #fff; color: #111; border: 1px solid #d4d4d8; width: fit-content; max-width: 100%; margin-top: 1rem; padding: 1rem 1.2rem; border-radius: var(--radius); box-shadow: var(--shadow); }
 .report-paper .rp-head { margin-bottom: 0.9rem; }
 .report-paper .rp-head h2 { margin: 0 0 0.3rem; font-size: 1.15rem; }
 .report-paper .muted { color: #555; }
