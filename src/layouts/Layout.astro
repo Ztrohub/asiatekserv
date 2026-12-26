@@ -127,7 +127,13 @@ const initials = (user?.nama ?? '').split(' ').map((s) => s[0]).join('').slice(0
       });
       app?.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => app.classList.remove('nav-open')));
       document.getElementById('logout')?.addEventListener('click', async () => {
-        await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+        await fetch('/api/auth/logout', {
+          method: 'POST',
+          credentials: 'same-origin',
+          // Wajib ada content-type: tanpa itu Astro menolak POST lintas-origin (403) di balik reverse proxy
+          headers: { 'content-type': 'application/json' },
+          body: '{}',
+        });
         location.href = '/login';
       });
     </script>

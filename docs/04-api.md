@@ -7,7 +7,7 @@ Semua endpoint memakai cookie `sid` (dari login). Tanpa login: 401 `{"error":"Be
 | Method | Path | Akses | Catatan |
 | --- | --- | --- | --- |
 | POST | `/api/auth/login` | publik | Body `{username, password}`. Set cookie `sid` (httpOnly, sameSite lax, 7 hari, `secure` jika `COOKIE_SECURE=1`). 401 jika salah. |
-| POST | `/api/auth/logout` | login | Hapus sesi dan cookie. |
+| POST | `/api/auth/logout` | login | Hapus sesi dan cookie. Kirim dengan header `content-type: application/json` agar lolos cek origin Astro di balik reverse proxy. |
 
 Halaman: `/login` (publik). Halaman lain redirect ke `/login` jika belum login. Halaman master (`/pekerja`, `/customer`, `/tipe-pekerjaan`, `/jabatan`) redirect ke `/` jika non-admin.
 

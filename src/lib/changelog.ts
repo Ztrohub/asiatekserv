@@ -13,6 +13,14 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.2.1',
+    date: '2026-12-26',
+    title: 'Perbaikan tombol Keluar',
+    items: [
+      'Tombol Keluar sekarang benar-benar mengakhiri sesi. Sebelumnya permintaan logout ditolak server di balik reverse proxy, sehingga halaman login kembali ke dashboard.',
+    ],
+  },
+  {
     version: '1.2.0',
     date: '2026-12-26',
     title: 'Sembunyikan dan tampilkan sidebar',
