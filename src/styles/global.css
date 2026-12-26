@@ -468,16 +468,15 @@ ul.dtr-details li span.dtr-data { overflow-wrap: anywhere; }
 }
 
 /* ---------- Report pekerja ---------- */
-/* Halaman report dibuat selebar kertas dan di tengah layar */
-.report-page { max-width: 46rem; margin: 0 auto; }
 .report-print { flex: 0 0 auto !important; min-width: 0 !important; }
 .report-print .btn { width: 100%; }
-.report-paper { background: #fff; color: #111; border: 1px solid #d4d4d8; }
+/* Bagian laporan rata kiri, lebarnya sesuai isi */
+.report-paper { background: #fff; color: #111; border: 1px solid #d4d4d8; width: fit-content; max-width: 100%; }
 .report-paper .rp-head { margin-bottom: 0.9rem; }
 .report-paper .rp-head h2 { margin: 0 0 0.3rem; font-size: 1.15rem; }
 .report-paper .muted { color: #555; }
 .report-paper .report-empty { text-align: center; color: #555; padding: 1rem; }
-.rp-table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.rp-table { width: auto; border-collapse: collapse; font-size: 16px; }
 .rp-table th, .rp-table td { padding: 0.3rem 0.5rem; text-align: left; vertical-align: middle; }
 .rp-table thead th { font-weight: 700; border-bottom: 2px solid #111; }
 .rp-table .num { text-align: right; width: 1%; white-space: nowrap; padding-left: 1.5rem; }
