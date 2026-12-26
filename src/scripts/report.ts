@@ -1,6 +1,6 @@
 // Halaman Report pekerja (admin). Filter pekerja dan tanggal sama dengan dashboard:
 // pekerja dipilih lewat combobox yang bisa dicari, tanggal lewat popup (Hari ini, Semua tanggal, Terapkan).
-import { api, esc, rupiah, fmtMoney, bindCombo, openModal, closeModal, toast, todayIso, BAYAR_LABEL, STATUS_LABEL, type Opt } from './ui';
+import { api, esc, rupiah, fmtMoney, bindCombo, openModal, closeModal, toast, todayIso, monthRange, BAYAR_LABEL, STATUS_LABEL, type Opt } from './ui';
 
 type State = { pekerja: string; from: string; to: string };
 
@@ -133,6 +133,8 @@ export function mountReport() {
       <div class="full" style="display:flex;gap:.5rem;flex-wrap:wrap">
         <button type="button" class="btn btn-sm" data-preset="today">Hari ini</button>
         <button type="button" class="btn btn-sm" data-preset="all">Semua tanggal</button>
+        <button type="button" class="btn btn-sm" data-preset="month">Bulan ini</button>
+        <button type="button" class="btn btn-sm" data-preset="lastmonth">Bulan lalu</button>
       </div>`;
     const foot = document.createElement('div');
     foot.innerHTML = `<button type="button" class="btn btn-ghost" data-close>Batal</button>
@@ -147,6 +149,12 @@ export function mountReport() {
       fromI.value = '';
       toI.value = '';
     });
+    const setRange = (r: { from: string; to: string }) => {
+      fromI.value = r.from;
+      toI.value = r.to;
+    };
+    body.querySelector('[data-preset="month"]')!.addEventListener('click', () => setRange(monthRange(0)));
+    body.querySelector('[data-preset="lastmonth"]')!.addEventListener('click', () => setRange(monthRange(-1)));
     foot.querySelector('[data-apply]')!.addEventListener('click', () => {
       if (fromI.value && toI.value && fromI.value > toI.value) {
         toast('Tanggal awal tidak boleh setelah tanggal akhir', false);

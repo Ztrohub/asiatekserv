@@ -16,6 +16,7 @@ import {
   rupiah,
   fmtDate,
   todayIso,
+  monthRange,
   STATUS_LABEL,
   STATUS_KIND,
   BAYAR_LABEL,
@@ -257,6 +258,8 @@ export function mountPekerjaan(root: HTMLElement, mode: 'admin' | 'worker') {
       <div class="full" style="display:flex;gap:.5rem;flex-wrap:wrap">
         <button type="button" class="btn btn-sm" data-preset="today">Hari ini</button>
         <button type="button" class="btn btn-sm" data-preset="all">Semua tanggal</button>
+        <button type="button" class="btn btn-sm" data-preset="month">Bulan ini</button>
+        <button type="button" class="btn btn-sm" data-preset="lastmonth">Bulan lalu</button>
       </div>`;
     const foot = document.createElement('div');
     foot.innerHTML = `<button type="button" class="btn btn-ghost" data-close>Batal</button>
@@ -271,6 +274,12 @@ export function mountPekerjaan(root: HTMLElement, mode: 'admin' | 'worker') {
       fromI.value = '';
       toI.value = '';
     });
+    const setRange = (r: { from: string; to: string }) => {
+      fromI.value = r.from;
+      toI.value = r.to;
+    };
+    body.querySelector('[data-preset="month"]')!.addEventListener('click', () => setRange(monthRange(0)));
+    body.querySelector('[data-preset="lastmonth"]')!.addEventListener('click', () => setRange(monthRange(-1)));
     foot.querySelector('[data-apply]')!.addEventListener('click', () => {
       let f = fromI.value;
       let t = toI.value;

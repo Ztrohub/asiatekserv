@@ -128,6 +128,16 @@ export function fmtDate(s: string | null | undefined): string {
   return `${day}/${m}/${y}${t ? ' ' + t : ''}`;
 }
 
+// Rentang satu bulan (YYYY-MM-DD): offset 0 = bulan ini, -1 = bulan lalu
+export function monthRange(offset = 0): { from: string; to: string } {
+  const d = new Date();
+  const first = new Date(d.getFullYear(), d.getMonth() + offset, 1);
+  const last = new Date(d.getFullYear(), d.getMonth() + offset + 1, 0);
+  const p = (n: number) => String(n).padStart(2, '0');
+  const iso = (x: Date) => `${x.getFullYear()}-${p(x.getMonth() + 1)}-${p(x.getDate())}`;
+  return { from: iso(first), to: iso(last) };
+}
+
 export const todayIso = () => {
   const d = new Date();
   const p = (n: number) => String(n).padStart(2, '0');
