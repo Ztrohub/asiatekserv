@@ -470,8 +470,8 @@ ul.dtr-details li span.dtr-data { overflow-wrap: anywhere; }
 /* ---------- Report pekerja ---------- */
 .report-print { flex: 0 0 auto !important; min-width: 0 !important; }
 .report-print .btn { width: 100%; }
-/* Kartu laporan setengah lebar halaman, di tengah. Di HP selebar layar. */
-.report-paper { background: #fff; color: #111; border: 1px solid #d4d4d8; width: 50%; max-width: 100%; margin: 1rem auto 0; overflow-x: auto; padding: 1rem 1.2rem; border-radius: var(--radius); box-shadow: var(--shadow); }
+/* Kartu laporan: setengah halaman di layar lebar, melebar saat layar menyempit (minimal 46rem) agar jarak kolom tetap. Di HP selebar layar. */
+.report-paper { background: #fff; color: #111; border: 1px solid #d4d4d8; width: max(50%, min(46rem, 100%)); max-width: 100%; margin: 1rem auto 0; overflow-x: auto; padding: 1rem 1.2rem; border-radius: var(--radius); box-shadow: var(--shadow); }
 .report-paper .rp-head { margin-bottom: 0.9rem; }
 .report-paper .rp-head h2 { margin: 0 0 0.3rem; font-size: 1.15rem; }
 .report-paper .muted { color: #555; }

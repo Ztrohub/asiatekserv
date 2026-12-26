@@ -13,6 +13,14 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.5.16',
+    date: '2026-12-26',
+    title: 'Report: lebar kartu menyesuaikan layar',
+    items: [
+      'Di layar yang lebih kecil, kartu laporan melebar agar jarak antar kolom tetap sama. Di layar lebar tetap setengah halaman, dan di HP selebar layar.',
+    ],
+  },
+  {
     version: '1.5.15',
     date: '2026-12-26',
     title: 'Report: ukuran judul transaksi dikembalikan',
