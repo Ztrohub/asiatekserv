@@ -34,6 +34,11 @@ const initials = (user?.nama ?? '').split(' ').map((s) => s[0]).join('').slice(0
         document.documentElement.dataset.theme = 'dark';
       }
     </script>
+    <script is:inline>
+      try {
+        if (localStorage.getItem('sidebar') === 'hidden') document.documentElement.classList.add('sb-hidden');
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div class:list={[user ? "app" : "login-page"]} id="app">
@@ -45,6 +50,7 @@ const initials = (user?.nama ?? '').split(' ').map((s) => s[0]).join('').slice(0
               <div class="brand-name">Asia Teknik</div>
               <div class="brand-sub">Pencatatan Service</div>
             </div>
+            <button type="button" class="btn btn-icon sb-hide" id="sb-hide" aria-label="Sembunyikan sidebar" title="Sembunyikan sidebar">‹</button>
           </div>
           <nav class="nav" aria-label="Menu utama">
             {links
@@ -80,6 +86,7 @@ const initials = (user?.nama ?? '').split(' ').map((s) => s[0]).join('').slice(0
         </aside>
       )}
       {user && <button type="button" class="btn btn-icon menu-btn" id="menu-btn" aria-label="Buka menu">☰</button>}
+      {user && <button type="button" class="btn btn-icon sb-show" id="sb-show" aria-label="Tampilkan sidebar" title="Tampilkan sidebar">☰</button>}
       <main class:list={[user ? "main" : "login-main"]}>
         <slot />
       </main>
@@ -100,6 +107,15 @@ const initials = (user?.nama ?? '').split(' ').map((s) => s[0]).join('').slice(0
         } catch (e) {}
         setLabel();
       });
+      // Sembunyikan / tampilkan sidebar di layar lebar (pilihan disimpan di browser)
+      const setSidebarHidden = (hidden: boolean) => {
+        document.documentElement.classList.toggle('sb-hidden', hidden);
+        try {
+          localStorage.setItem('sidebar', hidden ? 'hidden' : 'shown');
+        } catch (e) {}
+      };
+      document.getElementById('sb-hide')?.addEventListener('click', () => setSidebarHidden(true));
+      document.getElementById('sb-show')?.addEventListener('click', () => setSidebarHidden(false));
       const menuBtn = document.getElementById('menu-btn');
       menuBtn?.addEventListener('click', () => app?.classList.toggle('nav-open'));
       // Di mobile, klik di luar sidebar (bagian kanan layar) menutup menu

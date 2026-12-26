@@ -13,6 +13,16 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.2.0',
+    date: '2026-12-26',
+    title: 'Sembunyikan dan tampilkan sidebar',
+    items: [
+      'Sidebar di layar lebar bisa disembunyikan dengan tombol ‹ di bagian atas sidebar, sehingga konten menjadi lebih lebar.',
+      'Tombol ☰ di pojok kiri atas memunculkan kembali sidebar. Pilihan ini tersimpan di browser.',
+      'Di HP dan tablet, menu tetap dibuka dengan tombol ☰ seperti sebelumnya.',
+    ],
+  },
+  {
     version: '1.1.1',
     date: '2026-12-26',
     title: 'Compose satu file untuk produksi',

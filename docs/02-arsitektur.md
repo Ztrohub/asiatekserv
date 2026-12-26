@@ -19,7 +19,7 @@ asiatekserv/
 ├─ src/
 │  ├─ middleware.ts           Cek login (cookie sid), redirect, dan batas akses admin
 │  ├─ env.d.ts                Tipe App.Locals.user
-│  ├─ layouts/Layout.astro    Sidebar, tombol tema, tombol keluar, drawer mobile
+│  ├─ layouts/Layout.astro    Sidebar (bisa disembunyikan di layar lebar), tombol tema, tombol keluar, drawer mobile
 │  ├─ styles/global.css       Semua gaya
 │  ├─ lib/                    Logika server (lihat tabel di bawah), termasuk changelog.ts (versi)
 │  ├─ scripts/                Logika klien (ui.ts, crud.ts, pekerjaan.ts)
