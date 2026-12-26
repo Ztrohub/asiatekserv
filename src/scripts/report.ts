@@ -35,7 +35,7 @@ function renderReport(data: any): string {
   const groups = data.baris.map((b: any, i: number) => {
     const lunas = b.status_pembayaran !== 'belum_bayar';
     const bayar = lunas
-      ? `<span class="rp-bayar rp-lunas">Lunas (${esc(BAYAR_LABEL[b.status_pembayaran] ?? b.status_pembayaran)})</span>`
+      ? `<span class="rp-bayar rp-lunas">${esc(BAYAR_LABEL[b.status_pembayaran] ?? b.status_pembayaran)}</span>`
       : `<span class="rp-bayar rp-belum">Belum Bayar</span>`;
     const detail: string[] = [
       `<tr class="rp-detail"><td>Biaya service</td><td class="num"></td><td class="num">${num(b.biaya_service)}</td></tr>`,

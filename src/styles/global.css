@@ -482,10 +482,10 @@ ul.dtr-details li span.dtr-data { overflow-wrap: anywhere; }
 .rp-table .num { text-align: right; width: 1%; white-space: nowrap; padding-left: 1.5rem; }
 .rp-group { border-top: 2px solid #52525b; }
 .rp-group.rp-alt td { background: #f5f5f7; }
-.rp-cust td { padding-top: 0.5rem; padding-bottom: 0; font-size: 19px; font-weight: 700; }
-.rp-desc td { padding-top: 0; padding-bottom: 0; }
+.rp-cust td { padding-top: 0.5rem; padding-bottom: 0; font-size: 16px; font-weight: 700; }
+.rp-desc td { padding-top: 0; padding-bottom: 0; font-size: 14px; }
 .rp-no { color: #52525b; margin-right: 0.25rem; }
-.rp-meta td { padding-top: 0.1rem; padding-bottom: 0.4rem; font-size: 17px; font-weight: 700; text-transform: uppercase; color: #52525b; }
+.rp-meta td { padding-top: 0.1rem; padding-bottom: 0.4rem; font-size: 13px; font-weight: 700; text-transform: uppercase; color: #52525b; }
 .rp-st-dijadwalkan { color: #1d4ed8; }
 .rp-st-selesai { color: #15803d; }
 .rp-st-problem { color: #b91c1c; }
@@ -495,7 +495,7 @@ ul.dtr-details li span.dtr-data { overflow-wrap: anywhere; }
 .rp-belum { background: #fef9c3; color: #854d0e; }
 .rp-detail td { border-bottom: 1px solid #e4e4e7; padding-top: 0.2rem; padding-bottom: 0.2rem; }
 .rp-detail td:first-child { padding-left: 28px; }
-.rp-group .rp-sub td { font-weight: 700; background: #ececef; border-top: 1px solid #a1a1aa; }
+.rp-group .rp-sub td { font-weight: 700; background: #e0f2fe; border-top: 1px solid #7dd3fc; }
 .rp-table tfoot td { font-size: 18px; font-weight: 700; border-top: 2px solid #111; padding-top: 0.6rem; }
 @media (max-width: 767px) {
   .report-paper { width: 100%; }

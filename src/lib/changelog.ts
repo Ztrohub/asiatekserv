@@ -13,6 +13,16 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.5.14',
+    date: '2026-12-26',
+    title: 'Report: ukuran informasi transaksi dan subtotal',
+    items: [
+      'Informasi tiap transaksi di Report dibuat lebih kecil.',
+      'Status bayar yang sudah dibayar hanya menulis TRANSFER atau TUNAI. Yang belum tetap BELUM BAYAR.',
+      'Baris Subtotal diberi warna biru muda agar tidak sama dengan warna latar transaksi berikutnya.',
+    ],
+  },
+  {
     version: '1.5.13',
     date: '2026-12-26',
     title: 'Report: kepala transaksi lebih rapat',
