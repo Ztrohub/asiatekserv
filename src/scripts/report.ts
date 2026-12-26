@@ -30,34 +30,34 @@ function renderReport(data: any): string {
     </header>`;
   if (!data.baris.length) return head + `<p class="report-empty">Tidak ada pekerjaan pada rentang tanggal ini.</p>`;
 
-  // Tiap transaksi: informasi transaksi di kepala blok, lalu tabel kecil berisi rincian.
-  // Kolom angka dekat dengan keterangan. Transaksi selang-seling diberi latar berbeda.
-  const blocks = data.baris.map((b: any, i: number) => {
-    const lines: string[] = [
-      `<tr><td>Biaya service</td><td class="num"></td><td class="num">${num(b.biaya_service)}</td></tr>`,
+  // Satu tabel selebar layar. Header hanya sekali di atas. Tiap transaksi: nama customer,
+  // deskripsi, baris tanggal · status · bayar, rincian menjorok, subtotal.
+  const groups = data.baris.map((b: any, i: number) => {
+    const lunas = b.status_pembayaran !== 'belum_bayar';
+    const bayar = lunas
+      ? `<span class="rp-bayar rp-lunas">Lunas (${esc(BAYAR_LABEL[b.status_pembayaran] ?? b.status_pembayaran)})</span>`
+      : `<span class="rp-bayar rp-belum">Belum bayar</span>`;
+    const detail: string[] = [
+      `<tr class="rp-detail"><td>Biaya service</td><td class="num"></td><td class="num">${num(b.biaya_service)}</td></tr>`,
     ];
     for (const x of b.barang) {
-      lines.push(`<tr><td>${esc(x.nama)}</td><td class="num">${num(x.pokok)}</td><td class="num">${num(x.pendapatan)}</td></tr>`);
+      detail.push(`<tr class="rp-detail"><td>${esc(x.nama)}</td><td class="num">${num(x.pokok)}</td><td class="num">${num(x.pendapatan)}</td></tr>`);
     }
     return `
-    <section class="rp-group${i % 2 ? ' rp-alt' : ''}">
-      <div class="rp-trx">
-        <strong>${esc(fmtTgl(b.tanggal))}</strong>
-        <span>${esc(b.customer_nama)}</span>
-        <span>${esc(b.deskripsi ?? '')}</span>
-        <span class="rp-tag">${esc(STATUS_LABEL[b.status] ?? b.status)}</span>
-        <span class="rp-tag">${esc(BAYAR_LABEL[b.status_pembayaran] ?? b.status_pembayaran)}</span>
-      </div>
-      <table class="rp-lines">
-        <thead><tr><th>Keterangan</th><th class="num">Harga pokok</th><th class="num">Pendapatan</th></tr></thead>
-        <tbody>${lines.join('')}</tbody>
-      </table>
-    </section>`;
+    <tbody class="rp-group${i % 2 ? ' rp-alt' : ''}">
+      <tr class="rp-cust"><td colspan="3"><span class="rp-no">${i + 1}.</span> ${esc(b.customer_nama)}</td></tr>
+      <tr class="rp-desc"><td colspan="3">${esc(b.deskripsi ?? '')}</td></tr>
+      <tr class="rp-meta"><td colspan="3">${esc(fmtTgl(b.tanggal))} · ${esc(STATUS_LABEL[b.status] ?? b.status)} · ${bayar}</td></tr>
+      ${detail.join('')}
+      <tr class="rp-sub"><td>Subtotal</td><td class="num">${num(b.pokok)}</td><td class="num">${num(b.pendapatan)}</td></tr>
+    </tbody>`;
   });
   const t = data.total;
-  return head + blocks.join('') + `
-    <table class="rp-lines rp-grand">
-      <tbody><tr><td>Total</td><td class="num">${num(t.pokok)}</td><td class="num">${num(t.pendapatan)}</td></tr></tbody>
+  return head + `
+    <table class="rp-table">
+      <thead><tr><th>Keterangan</th><th class="num">Harga pokok</th><th class="num">Pendapatan</th></tr></thead>
+      ${groups.join('')}
+      <tfoot><tr class="rp-total"><td>TOTAL</td><td class="num">${num(t.pokok)}</td><td class="num">${num(t.pendapatan)}</td></tr></tfoot>
     </table>`;
 }
 

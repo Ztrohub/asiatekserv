@@ -13,6 +13,16 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.5.7',
+    date: '2026-12-26',
+    title: 'Report: tampilan tabel selebar layar',
+    items: [
+      'Report memakai satu tabel selebar layar dengan satu header: Keterangan, Harga pokok, Pendapatan.',
+      'Tiap transaksi diawali nomor dan nama customer, lalu deskripsi, lalu baris tanggal, status, dan status bayar (Lunas hijau, Belum bayar kuning).',
+      'Rincian menjorok dengan garis tipis, ditutup baris Subtotal. Total ada di paling bawah dengan huruf lebih besar.',
+    ],
+  },
+  {
     version: '1.5.6',
     date: '2026-12-26',
     title: 'Tata letak detail di Report',
