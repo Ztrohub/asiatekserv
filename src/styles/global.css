@@ -482,8 +482,8 @@ ul.dtr-details li span.dtr-data { overflow-wrap: anywhere; }
 .rp-table .num { text-align: right; width: 1%; white-space: nowrap; padding-left: 1.5rem; }
 .rp-group { border-top: 2px solid #52525b; }
 .rp-group.rp-alt td { background: #f5f5f7; }
-.rp-cust td { padding-top: 0.5rem; padding-bottom: 0; font-size: 16px; font-weight: 700; }
-.rp-desc td { padding-top: 0; padding-bottom: 0; font-size: 14px; }
+.rp-cust td { padding-top: 0.5rem; padding-bottom: 0; font-size: 19px; font-weight: 700; }
+.rp-desc td { padding-top: 0; padding-bottom: 0; }
 .rp-no { color: #52525b; margin-right: 0.25rem; }
 .rp-meta td { padding-top: 0.1rem; padding-bottom: 0.4rem; font-size: 13px; font-weight: 700; text-transform: uppercase; color: #52525b; }
 .rp-st-dijadwalkan { color: #1d4ed8; }
