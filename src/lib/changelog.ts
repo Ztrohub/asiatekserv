@@ -13,6 +13,16 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.1.1',
+    date: '2026-12-26',
+    title: 'Compose satu file untuk produksi',
+    items: [
+      'docker-compose.yml digabung menjadi satu file: container_name asiatekserv-web, tanpa port publik ke host.',
+      'Website dihubungkan ke network web-network (external) untuk reverse proxy Nginx Proxy Manager.',
+      'DEPLOY.md dan folder docs/ disesuaikan dengan konfigurasi baru.',
+    ],
+  },
+  {
     version: '1.1.0',
     date: '2026-12-25',
     title: 'Versi tercatat, alamat opsional, dan deploy',

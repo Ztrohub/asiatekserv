@@ -8,7 +8,6 @@
 | `COOKIE_SECURE` | server | `1` jika lewat HTTPS. Dengan `1`, login gagal lewat HTTP biasa. |
 | `HOST` | server | `0.0.0.0` di Docker. Default Astro standalone. |
 | `PORT` | server | Default `4321`. |
-| `WEB_PORT` | compose | Port yang dibuka di host (default 4321). |
 
 File: `.env` (dev, di-ignore git), `.env.production` (produksi, di-ignore git). Contoh: `.env.example` dan `.env.production.example`.
 
@@ -37,8 +36,10 @@ docker compose up -d
 
 - Urutan ini wajib: image harus di-build ulang sebelum migrasi, karena `schema.sql` dan `migrate.mjs` ikut tersalin ke image.
 - `Dockerfile` multi-stage (deps, build, prod-deps, runtime). Runtime berjalan sebagai user `node`.
-- `docker-compose.yml` membaca `.env.production` dan memetakan `${WEB_PORT:-4321}:4321`. Ada `extra_hosts` untuk `host.docker.internal`.
-- HTTPS disarankan lewat reverse proxy (Caddy atau Nginx), dengan port diikat ke `127.0.0.1`.
+- `docker-compose.yml` membaca `.env.production`, memakai `container_name` `asiatekserv-web`, dan tidak membuka port ke host. Ada `extra_hosts` untuk `host.docker.internal`.
+- Container ikut network `web-network` (external). Reverse proxy (Nginx Proxy Manager) meneruskan ke `asiatekserv-web:4321`. Network ini harus sudah ada di server.
+- Tidak ada file override di server. Jika ada `docker-compose.override.yml` sisa, hapus dulu.
+- HTTPS lewat reverse proxy, dan `COOKIE_SECURE=1`.
 
 ## Backup dan pemulihan
 

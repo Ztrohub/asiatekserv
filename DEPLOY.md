@@ -102,10 +102,11 @@ docker compose up -d
 docker compose logs -f web
 ```
 
-Website berjalan di port 4321 server. Cek dengan membuka `http://IP-SERVER:4321/login` dari browser.
+Website tidak membuka port ke server. Container bernama `asiatekserv-web` ikut network `web-network`, dan diakses lewat reverse proxy (Nginx Proxy Manager) pada domain. Lihat bagian 9.
 Log yang normal menampilkan alamat `http://0.0.0.0:4321`. Tekan Ctrl+C untuk berhenti melihat log (website tetap berjalan).
 
-Untuk membuka website lewat domain dengan HTTPS, lihat bagian 9.
+Pastikan network `web-network` sudah ada: `docker network create web-network` (jika belum).
+Jika ada file `docker-compose.override.yml` sisa di server, hapus dulu agar tidak bentrok.
 
 ## 7. Ganti password admin
 
@@ -129,24 +130,15 @@ Lakukan backup (bagian 4) sebelum migrasi.
 
 ## 9. HTTPS dengan reverse proxy (disarankan)
 
-Ubah port di `docker-compose.yml` agar hanya bisa diakses dari server itu sendiri:
+`docker-compose.yml` sudah tidak membuka port ke server. Website hanya bisa dijangkau lewat reverse proxy di network `web-network`.
 
-```yaml
-ports:
-  - "127.0.0.1:4321:4321"
-```
+Di Nginx Proxy Manager, buat Proxy Host dengan:
+- Domain: nama domain Anda
+- Forward Hostname / IP: `asiatekserv-web`
+- Forward Port: `4321`
+- SSL: aktifkan Let's Encrypt dan Force SSL
 
-Lalu jalankan ulang: `docker compose up -d`.
-
-Contoh `Caddyfile` (Caddy otomatis mengurus sertifikat HTTPS):
-
-```
-asiatek.contoh.com {
-  reverse_proxy 127.0.0.1:4321
-}
-```
-
-Setelah itu buka `https://asiatek.contoh.com`. Pastikan `COOKIE_SECURE=1` sudah diisi.
+Setelah itu buka `https://domain-anda`. Pastikan `COOKIE_SECURE=1` sudah diisi.
 
 ## 10. Masalah yang sering terjadi
 
