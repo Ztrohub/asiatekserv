@@ -132,9 +132,9 @@ export function mountReport() {
       <div class="field"><label>Sampai tanggal</label><input type="date" class="input" data-to value="${state.to}"></div>
       <div class="full" style="display:flex;gap:.5rem;flex-wrap:wrap">
         <button type="button" class="btn btn-sm" data-preset="today">Hari ini</button>
-        <button type="button" class="btn btn-sm" data-preset="all">Semua tanggal</button>
         <button type="button" class="btn btn-sm" data-preset="month">Bulan ini</button>
         <button type="button" class="btn btn-sm" data-preset="lastmonth">Bulan lalu</button>
+        <button type="button" class="btn btn-sm" data-preset="all">Semua tanggal</button>
       </div>`;
     const foot = document.createElement('div');
     foot.innerHTML = `<button type="button" class="btn btn-ghost" data-close>Batal</button>

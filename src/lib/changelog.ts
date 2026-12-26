@@ -13,6 +13,14 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.5.4',
+    date: '2026-12-26',
+    title: 'Urutan tombol tanggal',
+    items: [
+      'Di popup Tanggal dijadwalkan (Dashboard dan Report), tombol Semua tanggal dipindah ke sebelah Bulan lalu.',
+    ],
+  },
+  {
     version: '1.5.3',
     date: '2026-12-26',
     title: 'Pilihan bulan ini dan bulan lalu',
