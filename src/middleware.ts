@@ -21,6 +21,8 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
 
   // Lewati file statis
   if (path.startsWith('/_astro/') || path === '/favicon.ico') return next();
+  // File PWA harus bisa diambil tanpa login (browser memintanya saat memasang aplikasi)
+  if (path === '/sw.js' || path === '/manifest.webmanifest' || path.startsWith('/icons/')) return next();
 
   const token = ctx.cookies.get('sid')?.value;
   let user: App.Locals['user'] = null;

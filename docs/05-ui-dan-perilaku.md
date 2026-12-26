@@ -2,6 +2,7 @@
 
 ## Umum
 
+- **Pasang aplikasi (PWA)**: di Android (Chrome), buka menu ⋮ lalu pilih "Tambahkan ke layar utama" atau "Pasang aplikasi". Ikon aplikasi muncul di layar utama dan terbuka tanpa bar alamat. Pemasangan membutuhkan HTTPS. Detail file ada di `02-arsitektur.md` bagian PWA.
 - **Tema**: default dark. Pilihan disimpan di `localStorage` kunci `theme`. Tombol di sidebar memakai ikon bulan (dark) dan matahari (light), dengan label "Mode terang" atau "Mode gelap".
 - **Versi**: di bagian bawah sidebar tampil "Versi vX.Y.Z". Klik membuka halaman **Versi** (`/versi`) yang berisi catatan semua versi.
 - **Sidebar** (admin dan pekerja): Dashboard Pekerjaan, Customer, Tipe Pekerjaan, Jabatan, Pekerja. Menu master hanya untuk admin. Di layar lebar (≥901px) sidebar bisa disembunyikan dengan tombol ‹ di bagian atas sidebar; konten menjadi lebih lebar. Saat tersembunyi, tombol ☰ di pojok kiri atas memunculkannya lagi. Pilihan ini disimpan di `localStorage` kunci `sidebar` (`hidden` atau `shown`). Di layar sempit (≤900px) sidebar berupa drawer. Dibuka dengan tombol ☰. Ditutup dengan klik di luar sidebar. Sidebar bisa di-scroll di layar pendek. Tombol **Keluar** berwarna merah dengan ikon.

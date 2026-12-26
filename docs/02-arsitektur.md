@@ -27,6 +27,7 @@ asiatekserv/
 │     ├─ login.astro, index.astro (dashboard), pekerja.astro, customer.astro,
 │     │  tipe-pekerjaan.astro, jabatan.astro, versi.astro (catatan versi)
 │     └─ api/                 Endpoint JSON (lihat 04-api.md)
+├─ public/                    Aset statis langsung dari root: manifest.webmanifest, sw.js (service worker), icons/ (ikon PWA)
 ├─ Dockerfile, docker-compose.yml, .dockerignore
 ├─ .env.example (dev), .env.production.example (produksi)
 ├─ DEPLOY.md, README.md, docs/
@@ -45,6 +46,14 @@ asiatekserv/
 | `pekerja.ts` | Pekerja: list (`?non_admin=1`, urut urutan jabatan lalu nama), create, update, remove. |
 | `pekerjaan.ts` | Pekerjaan: parse, aturan status, list, create, update, soft delete. |
 | `changelog.ts` | Sumber tunggal versi (`APP_VERSION`) dan catatan versi yang tampil di halaman Versi. |
+
+## PWA (bisa dipasang di Android)
+
+- `public/manifest.webmanifest`: nama, warna, `display: standalone`, dan ikon 192, 512, serta maskable 512.
+- `public/sw.js`: service worker. Hanya meng-cache aset `/_astro/`, `/icons/`, dan manifest. Halaman HTML dan `/api/` tidak pernah di-cache. Jika offline, navigasi menampilkan halaman "Tidak ada koneksi".
+- `Layout.astro`: `<link rel="manifest">`, ikon, `theme-color`, dan skrip inline yang mendaftarkan `/sw.js`.
+- `middleware.ts`: `/sw.js`, `/manifest.webmanifest`, dan `/icons/*` boleh diakses tanpa login. Tanpa ini browser menerima redirect ke `/login` dan pemasangan gagal.
+- Ikon dibuat dari skrip sementara (teks "AT" di atas gradien indigo-cyan). Ganti file di `public/icons/` bila Kas punya logo sendiri.
 
 `middleware.ts` menaruh `ctx.locals.user` berisi `id, nama, username, jabatan_nama, is_admin`.
 

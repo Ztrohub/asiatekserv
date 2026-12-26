@@ -18,7 +18,7 @@ Baca berurutan jika belum pernah membuka proyek ini.
 
 - Web pencatatan service: **Astro 5 (SSR, Node)** + **PostgreSQL** + DataTables. Tidak memakai framework UI.
 - Login username dan password. Admin (jabatan `is_admin`) mengelola semua. Pekerja non-admin hanya melihat pekerjaan yang ditugaskan kepadanya.
-- Versi saat ini: **1.2.1**. Setiap perubahan wajib menaikkan versi dan mencatat di `src/lib/changelog.ts` (lihat `08-aturan-kerja.md`).
+- Versi saat ini: **1.3.0**. Setiap perubahan wajib menaikkan versi dan mencatat di `src/lib/changelog.ts` (lihat `08-aturan-kerja.md`).
 - Repo: https://github.com/Ztrohub/asiatekserv (branch `main`).
 - Jalankan dev: `npm install`, `npm run db:migrate`, `npm run dev` (port 4321).
 - Deploy: Docker Compose untuk web saja. Database terpisah. Lihat `DEPLOY.md`.

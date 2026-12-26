@@ -39,7 +39,8 @@ docker compose up -d
 - `docker-compose.yml` membaca `.env.production`, memakai `container_name` `asiatekserv-web`, dan tidak membuka port ke host. Ada `extra_hosts` untuk `host.docker.internal`.
 - Container ikut network `web-network` (external). Reverse proxy (Nginx Proxy Manager) meneruskan ke `asiatekserv-web:4321`. Network ini harus sudah ada di server.
 - Tidak ada file override di server. Jika ada `docker-compose.override.yml` sisa, hapus dulu.
-- HTTPS lewat reverse proxy, dan `COOKIE_SECURE=1`.
+- HTTPS lewat reverse proxy, dan `COOKIE_SECURE=1`. HTTPS juga wajib agar PWA (service worker dan pemasangan di Android) berfungsi.
+- Setelah deploy versi PWA, buka website di Chrome Android sekali. Service worker didaftarkan saat halaman dimuat. Cek `https://<domain>/manifest.webmanifest` dan `https://<domain>/sw.js` bisa dibuka tanpa login.
 
 ## Backup dan pemulihan
 

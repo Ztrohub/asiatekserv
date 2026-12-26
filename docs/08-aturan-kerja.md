@@ -20,7 +20,7 @@
 - Samakan `version` di `package.json` dengan entri teratas di `changelog.ts`.
 - Aturan naik versi: **MAJOR** untuk perubahan besar yang tidak kompatibel, **MINOR** untuk fitur atau perubahan perilaku yang berarti, **PATCH** untuk perbaikan kecil dan penyesuaian tampilan.
 - Catatan tampil di website: menu **Versi** di bagian bawah sidebar (`/versi`). Versi di sidebar diambil otomatis dari `changelog.ts`.
-- Versi saat ini: **1.2.1** (versi 1.0.0 adalah rilis awal, commit `63ce8ad`).
+- Versi saat ini: **1.3.0** (versi 1.0.0 adalah rilis awal, commit `63ce8ad`).
 
 ## Pemeliharaan dokumentasi (WAJIB)
 

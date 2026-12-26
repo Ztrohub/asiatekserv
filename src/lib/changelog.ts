@@ -13,6 +13,16 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.3.0',
+    date: '2026-12-26',
+    title: 'Bisa dipasang sebagai aplikasi (PWA)',
+    items: [
+      'Website bisa dipasang di layar utama HP Android (Chrome: menu ⋮ lalu Tambahkan ke layar utama, atau Pasang aplikasi). Saat dibuka dari ikon, tampilannya seperti aplikasi tanpa bar alamat.',
+      'Ditambahkan manifest, ikon aplikasi, dan service worker. Service worker hanya menyimpan aset statis, tidak menyimpan halaman atau data pekerjaan.',
+      'Jika tidak ada koneksi, muncul halaman "Tidak ada koneksi". Pemasangan membutuhkan HTTPS (sudah berjalan di produksi lewat Nginx Proxy Manager).',
+    ],
+  },
+  {
     version: '1.2.1',
     date: '2026-12-26',
     title: 'Perbaikan tombol Keluar',
