@@ -102,6 +102,7 @@ export async function listReport(ctx: APIContext) {
       ringkasan: {
         jumlah_pekerjaan: baris.length,
         total_nilai: totalNilai,
+        total_pendapatan: totalPendapatan,
         total_belum_bayar: totalBelumBayar,
       },
       baris,

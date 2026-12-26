@@ -13,6 +13,15 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.5.18',
+    date: '2026-12-26',
+    title: 'Report: total nilai per transaksi dan total pendapatan',
+    items: [
+      'Baris bawah tiap transaksi sekarang berisi Total nilai, yaitu harga pokok ditambah pendapatan.',
+      'Kartu ringkasan Total nilai pekerjaan diganti menjadi Total pendapatan (biaya service ditambah biaya tambahan barang).',
+    ],
+  },
+  {
     version: '1.5.17',
     date: '2026-12-26',
     title: 'Report: status di kanan atas transaksi',
