@@ -71,3 +71,6 @@ ALTER TABLE pekerjaan ADD CONSTRAINT pekerjaan_status_check
 -- Warna dan urutan jabatan (ditambahkan kemudian)
 ALTER TABLE jabatan ADD COLUMN IF NOT EXISTS warna TEXT;
 ALTER TABLE jabatan ADD COLUMN IF NOT EXISTS urutan INTEGER NOT NULL DEFAULT 0;
+
+-- Biaya tambahan per barang (opsional, default 0). Kolom baru, tidak menghapus data lama.
+ALTER TABLE pekerjaan_barang ADD COLUMN IF NOT EXISTS biaya_tambahan NUMERIC(14, 2) NOT NULL DEFAULT 0;

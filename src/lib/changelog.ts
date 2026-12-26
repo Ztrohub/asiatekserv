@@ -13,6 +13,16 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.4.0',
+    date: '2026-12-26',
+    title: 'Biaya tambahan per barang',
+    items: [
+      'Setiap barang di form pekerjaan punya kolom Biaya tambahan (opsional). Contoh: barang seharga 100.000 dengan biaya tambahan 35.000 dikenakan 135.000 ke pelanggan.',
+      'Total pekerjaan dan biaya barang ikut menghitung biaya tambahan. Detail pekerjaan menampilkan rincian biaya tambahan per barang.',
+      'Database: kolom biaya_tambahan ditambahkan ke pekerjaan_barang dengan nilai awal 0. Data lama tidak berubah.',
+    ],
+  },
+  {
     version: '1.3.0',
     date: '2026-12-26',
     title: 'Bisa dipasang sebagai aplikasi (PWA)',

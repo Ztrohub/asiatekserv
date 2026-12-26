@@ -147,7 +147,7 @@ label { font-size: 0.84rem; color: var(--muted); display: block; margin-bottom: 
 .check input { width: 1rem; height: 1rem; accent-color: var(--primary); }
 .checklist { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.6rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); max-height: 180px; overflow-y: auto; }
 .barang-list { display: grid; gap: 0.5rem; }
-.barang-row { display: grid; grid-template-columns: 1fr 180px auto; gap: 0.5rem; align-items: center; }
+.barang-row { display: grid; grid-template-columns: 1fr 160px 180px auto; gap: 0.5rem; align-items: center; }
 .money-input { text-align: right; }
 
 /* Combobox: select yang bisa dicari */
@@ -279,6 +279,7 @@ label { font-size: 0.84rem; color: var(--muted); display: block; margin-bottom: 
   .detail-row { grid-template-columns: 1fr; gap: 0.15rem; }
   .barang-row { grid-template-columns: 1fr 1fr; }
   .barang-row > :first-child { grid-column: 1 / -1; }
+  .barang-row > [data-del-barang] { grid-column: 1 / -1; justify-self: start; }
   .modal-overlay { padding: 0.75rem 0.5rem; }
   .modal-foot .btn { flex: 1 1 auto; }
   .modal-foot .btn-primary { order: -1; flex-basis: 100%; }

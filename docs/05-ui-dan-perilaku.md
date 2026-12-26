@@ -19,7 +19,7 @@
   - Customer: setelah dipilih, alamat dan no telp tampil di bawah kolom.
   - Customer: opsi "+ Tambah baru" membuka form customer. Jika form itu ditutup tanpa simpan, kembali ke form pekerjaan dengan data yang sudah diisi.
 - `multiselect` (pekerja): checklist dengan warna jabatan. Pilihan terpilih punya border tebal berwarna. Tanpa kolom cari.
-- `barang`: daftar baris nama dan harga. Tombol "+ Tambah barang" dan "Hapus" per baris.
+- `barang`: daftar baris nama, harga, dan biaya tambahan (opsional). Tombol "+ Tambah barang" dan "Hapus" per baris.
 - `money`: pemisah ribuan saat mengetik. Saat diklik atau disentuh, seluruh angka terseleksi (ketikan pertama mengganti isi).
 - `datehour`: tanggal (input date) dan jam (select, tanpa menit). Setelah tanggal dipilih dan jam masih kosong, jam otomatis 09:00. Rentang jam: jadwal 09 sampai 16, selesai 00 sampai 23.
 - Validasi wajib isi: pesan di bawah form, fokus ke field yang kosong.

@@ -2,7 +2,7 @@
 
 ## Versi
 
-- Versi saat ini **1.3.0** (26 Desember 2026). Catatan lengkap ada di halaman Versi dan `src/lib/changelog.ts`.
+- Versi saat ini **1.4.0** (26 Desember 2026). Catatan lengkap ada di halaman Versi dan `src/lib/changelog.ts`.
 - Setiap perubahan baru wajib menaikkan versi dan mencatat di `changelog.ts`.
 
 ## Sudah selesai (per 24 Desember 2026)

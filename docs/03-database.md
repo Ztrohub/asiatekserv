@@ -12,7 +12,7 @@ Skema lengkap ada di `db/schema.sql`. Semua `CREATE TABLE` memakai `IF NOT EXIST
 | `tipe_pekerjaan` | `id`, `nama` (UNIQUE) | |
 | `pekerjaan` | `id`, `customer_id` (RESTRICT), `tipe_pekerjaan_id` (RESTRICT), `deskripsi`, `status`, `ref_pekerjaan_id` (SET NULL), `jadwal_at` (TIMESTAMP, boleh NULL), `selesai_at`, `keterangan_pekerja`, `biaya_service` (NUMERIC 14,2), `status_pembayaran`, `created_at` | `ref_pekerjaan_id` merujuk pekerjaan asal (lanjutan dari problem). |
 | `pekerjaan_pekerja` | `pekerjaan_id`, `pekerja_id` (PK gabungan) | CASCADE dari pekerjaan. |
-| `pekerjaan_barang` | `id`, `pekerjaan_id`, `nama`, `harga`, `jumlah` (selalu 1) | CASCADE dari pekerjaan. |
+| `pekerjaan_barang` | `id`, `pekerjaan_id`, `nama`, `harga`, `biaya_tambahan` (opsional, default 0), `jumlah` (selalu 1) | CASCADE dari pekerjaan. |
 | `sessions` | `token` (PK), `pekerja_id`, `expires_at` (TIMESTAMPTZ) | Sesi login, 7 hari. |
 
 ## Nilai status
@@ -30,7 +30,8 @@ Skema lengkap ada di `db/schema.sql`. Semua `CREATE TABLE` memakai `IF NOT EXIST
   - Jika tidak, hasilnya `draft`.
 - Input `dibatalkan`: tidak diubah.
 - Pekerja non-admin: tidak boleh set `draft`. Jika set `selesai` atau `problem` pada pekerjaan tanpa jadwal, ditolak.
-- Total = `biaya_service` + jumlah semua `harga` barang.
+- Total = `biaya_service` + jumlah semua barang, dengan tiap barang = (`harga` + `biaya_tambahan`) × `jumlah`.
+- Migrasi `biaya_tambahan` memakai `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`, jadi tidak menghapus data lama.
 
 ## Hapus lunak
 

@@ -16,7 +16,7 @@ Pemilik: **Kas**. Hosting produksi: belum berjalan. Kas meminta deploy memakai D
 - Login username dan password.
 - Dashboard pekerjaan (tabel, pencarian, filter).
 - Master: pekerja (nama, jabatan, username, password), customer (nama, alamat opsional, no telp), tipe pekerjaan (nama), jabatan (nama, checkbox admin, default bukan admin).
-- Pekerjaan: customer, jenis, deskripsi, pekerja (banyak), status, tanggal dan jam dijadwalkan, tanggal dan jam selesai, keterangan pekerja, biaya service (satu), biaya barang (daftar nama dan harga), status pembayaran.
+- Pekerjaan: customer, jenis, deskripsi, pekerja (banyak), status, tanggal dan jam dijadwalkan, tanggal dan jam selesai, keterangan pekerja, biaya service (satu), biaya barang (daftar nama, harga, dan biaya tambahan opsional), status pembayaran.
 - Status: dijadwalkan, dibatalkan, selesai, problem. Status problem memunculkan tombol untuk membuat pekerjaan lanjutan yang merujuk ke pekerjaan itu.
 - Status pembayaran: belum bayar, transfer, tunai.
 - Light dan dark mode, disimpan di browser, default dark.

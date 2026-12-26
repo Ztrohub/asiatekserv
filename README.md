@@ -7,7 +7,7 @@ Website untuk mencatat pekerjaan service. Dibangun dengan **Astro 5** (SSR, adap
 - **Login** dengan username dan password. Sesi 7 hari.
 - **Peran**: admin (jabatan dengan akses admin) mengelola semua data. Pekerja non-admin hanya melihat pekerjaan yang ditugaskan kepadanya.
 - **Dashboard pekerjaan**: kartu ringkasan (dijadwalkan, belum bayar, total hari ini), filter status, pembayaran, pekerja, dan tanggal, serta pencarian.
-- **Pekerjaan**: customer, jenis, deskripsi, beberapa pekerja, tanggal dan jam dijadwalkan dan selesai, keterangan pekerja, biaya service, daftar biaya barang, dan status pembayaran (belum bayar, transfer, tunai).
+- **Pekerjaan**: customer, jenis, deskripsi, beberapa pekerja, tanggal dan jam dijadwalkan dan selesai, keterangan pekerja, biaya service, daftar biaya barang (harga dan biaya tambahan opsional), dan status pembayaran (belum bayar, transfer, tunai).
 - **Status**: draft, dijadwalkan, selesai, problem, dibatalkan, dan dihapus. Status `problem` memunculkan tombol **Buat lanjutan**. Hapus bersifat lunak: data tidak hilang, hanya bisa dilihat.
 - **Master** (admin): pekerja, customer, tipe pekerjaan, dan jabatan. Jabatan punya warna acak yang tersimpan dan urutan yang bisa di-drag.
 - **Tema** light dan dark, default dark, disimpan di browser.

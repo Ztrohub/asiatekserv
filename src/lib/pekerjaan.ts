@@ -8,7 +8,7 @@ import { json, errJson, readBody, str, nullIfEmpty, toId, handleError, HttpError
 const STATUS = ['draft', 'dijadwalkan', 'dibatalkan', 'selesai', 'problem'];
 const BAYAR = ['belum_bayar', 'transfer', 'tunai'];
 
-type Barang = { nama: string; harga: number; jumlah: number };
+type Barang = { nama: string; harga: number; biaya_tambahan: number; jumlah: number };
 type Job = {
   customer_id: number;
   tipe_pekerjaan_id: number;
@@ -30,6 +30,8 @@ function parseBarang(v: unknown): Barang[] {
     .map((x: any) => ({
       nama: str(x?.nama),
       harga: Math.max(0, Number(x?.harga) || 0),
+      // Biaya tambahan opsional: ikut dikenakan ke pelanggan
+      biaya_tambahan: Math.max(0, Number(x?.biaya_tambahan) || 0),
       // Qty tidak ditampilkan lagi di form; selalu 1
       jumlah: 1,
     }))
@@ -104,7 +106,7 @@ const SELECT_SQL = `
     COALESCE((SELECT json_agg(json_build_object('id', pk.id, 'nama', pk.nama, 'warna', jb.warna) ORDER BY jb.urutan, pk.nama)
       FROM pekerjaan_pekerja pp JOIN pekerja pk ON pk.id = pp.pekerja_id JOIN jabatan jb ON jb.id = pk.jabatan_id
       WHERE pp.pekerjaan_id = p.id), '[]'::json) AS pekerja,
-    COALESCE((SELECT json_agg(json_build_object('nama', b.nama, 'harga', b.harga, 'jumlah', b.jumlah) ORDER BY b.id)
+    COALESCE((SELECT json_agg(json_build_object('nama', b.nama, 'harga', b.harga, 'biaya_tambahan', b.biaya_tambahan, 'jumlah', b.jumlah) ORDER BY b.id)
       FROM pekerjaan_barang b WHERE b.pekerjaan_id = p.id), '[]'::json) AS barang
   FROM pekerjaan p
   JOIN customer c ON c.id = p.customer_id
@@ -114,7 +116,8 @@ const SELECT_SQL = `
 function toRow(r: any) {
   const pekerja: { id: number; nama: string }[] = r.pekerja;
   const barang: Barang[] = r.barang;
-  const biayaBarang = barang.reduce((s, b) => s + Number(b.harga) * Number(b.jumlah), 0);
+  // Yang dikenakan ke pelanggan = harga + biaya tambahan, dikali jumlah
+  const biayaBarang = barang.reduce((s, b) => s + (Number(b.harga) + Number(b.biaya_tambahan ?? 0)) * Number(b.jumlah), 0);
   const biayaService = Number(r.biaya_service);
   return {
     ...r,
@@ -134,8 +137,8 @@ async function saveRelations(client: PoolClient, id: number, j: Job) {
   await client.query('DELETE FROM pekerjaan_barang WHERE pekerjaan_id = $1', [id]);
   for (const b of j.barang) {
     await client.query(
-      'INSERT INTO pekerjaan_barang (pekerjaan_id, nama, harga, jumlah) VALUES ($1, $2, $3, $4)',
-      [id, b.nama, b.harga, b.jumlah]
+      'INSERT INTO pekerjaan_barang (pekerjaan_id, nama, harga, biaya_tambahan, jumlah) VALUES ($1, $2, $3, $4, $5)',
+      [id, b.nama, b.harga, b.biaya_tambahan, b.jumlah]
     );
   }
 }
@@ -251,8 +254,8 @@ export async function updatePekerjaan(ctx: APIContext) {
       await client.query('DELETE FROM pekerjaan_barang WHERE pekerjaan_id = $1', [id]);
       for (const bar of d.barang) {
         await client.query(
-          'INSERT INTO pekerjaan_barang (pekerjaan_id, nama, harga, jumlah) VALUES ($1, $2, $3, $4)',
-          [id, bar.nama, bar.harga, bar.jumlah]
+          'INSERT INTO pekerjaan_barang (pekerjaan_id, nama, harga, biaya_tambahan, jumlah) VALUES ($1, $2, $3, $4, $5)',
+          [id, bar.nama, bar.harga, bar.biaya_tambahan, bar.jumlah]
         );
       }
     }

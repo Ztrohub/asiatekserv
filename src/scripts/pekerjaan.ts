@@ -117,7 +117,7 @@ const detailRows = (r: any) => [
   { label: 'Biaya service', value: esc(rupiah(r.biaya_service)) },
   {
     label: 'Biaya barang',
-    value: (r.barang ?? []).map((b: any) => `${esc(b.nama)} · ${esc(rupiah(b.harga))}`).join('<br>') || '-',
+    value: (r.barang ?? []).map((b: any) => `${esc(b.nama)} · ${esc(rupiah(b.harga))}${Number(b.biaya_tambahan) > 0 ? ` + biaya tambahan ${esc(rupiah(b.biaya_tambahan))}` : ''}`).join('<br>') || '-',
   },
   { label: 'Total', value: `<strong>${esc(rupiah(r.total))}</strong>` },
   { label: 'Pembayaran', value: pay(r) ? badge(BAYAR_LABEL[pay(r)] ?? '-', BAYAR_KIND[pay(r)] ?? 'muted') : '-' },

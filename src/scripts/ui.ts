@@ -263,10 +263,11 @@ export function openDetail(title: string, rows: { label: string; value: string }
 
 // ---------- Form ----------
 
-const barangRow = (item: { nama?: string; harga?: number } = {}) => `
+const barangRow = (item: { nama?: string; harga?: number; biaya_tambahan?: number } = {}) => `
   <div class="barang-row">
     <input class="input" data-k="nama" placeholder="Nama barang" value="${esc(item.nama ?? '')}">
     <input class="input money-input" data-k="harga" inputmode="numeric" placeholder="Harga" value="${esc(fmtMoney(item.harga))}">
+    <input class="input money-input" data-k="biaya_tambahan" inputmode="numeric" placeholder="Biaya tambahan (opsional)" value="${item.biaya_tambahan ? esc(fmtMoney(item.biaya_tambahan)) : ''}">
     <button type="button" class="btn btn-sm btn-danger" data-del-barang>Hapus</button>
   </div>`;
 
@@ -559,7 +560,7 @@ export async function openForm(o: {
         const rows = Array.from(wrap?.querySelectorAll<HTMLElement>('.barang-row') ?? []);
         const get = (row: HTMLElement, k: string) => row.querySelector<HTMLInputElement>(`[data-k="${k}"]`)?.value.trim() ?? '';
         data[f.name] = rows
-          .map((row) => ({ nama: get(row, 'nama'), harga: parseMoney(get(row, 'harga')) }))
+          .map((row) => ({ nama: get(row, 'nama'), harga: parseMoney(get(row, 'harga')), biaya_tambahan: parseMoney(get(row, 'biaya_tambahan')) }))
           .filter((x) => x.nama);
       } else if (type === 'datehour') {
         const scope = `[data-dh="${f.name}"]`;

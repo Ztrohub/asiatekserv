@@ -62,7 +62,7 @@ Halaman: `/login` (publik). Halaman lain redirect ke `/login` jika belum login. 
   "status": "dijadwalkan", "status_pembayaran": "belum_bayar",
   "jadwal_at": "2026-12-24T10:00", "selesai_at": null,
   "pekerja_ids": [2, 3], "biaya_service": 250000,
-  "barang": [{"nama": "Freon", "harga": 150000}],
+  "barang": [{"nama": "Freon", "harga": 150000, "biaya_tambahan": 35000}],
   "keterangan_pekerja": null, "ref_pekerjaan_id": null
 }
 ```
