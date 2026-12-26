@@ -13,6 +13,15 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.4.1',
+    date: '2026-12-26',
+    title: 'Tata letak kolom biaya tambahan',
+    items: [
+      'Kolom Biaya tambahan di form barang dibuat selebar kolom Harga, sehingga kolom Nama barang lebih lebar.',
+      'Placeholder kolom biaya tambahan diganti menjadi "Tambahan" agar muat. Arti kolomnya tetap sama.',
+    ],
+  },
+  {
     version: '1.4.0',
     date: '2026-12-26',
     title: 'Biaya tambahan per barang',

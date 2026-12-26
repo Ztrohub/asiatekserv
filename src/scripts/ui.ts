@@ -267,7 +267,7 @@ const barangRow = (item: { nama?: string; harga?: number; biaya_tambahan?: numbe
   <div class="barang-row">
     <input class="input" data-k="nama" placeholder="Nama barang" value="${esc(item.nama ?? '')}">
     <input class="input money-input" data-k="harga" inputmode="numeric" placeholder="Harga" value="${esc(fmtMoney(item.harga))}">
-    <input class="input money-input" data-k="biaya_tambahan" inputmode="numeric" placeholder="Biaya tambahan (opsional)" value="${item.biaya_tambahan ? esc(fmtMoney(item.biaya_tambahan)) : ''}">
+    <input class="input money-input" data-k="biaya_tambahan" inputmode="numeric" placeholder="Tambahan" title="Biaya tambahan (opsional)" value="${item.biaya_tambahan ? esc(fmtMoney(item.biaya_tambahan)) : ''}">
     <button type="button" class="btn btn-sm btn-danger" data-del-barang>Hapus</button>
   </div>`;
 
