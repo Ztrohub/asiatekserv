@@ -13,6 +13,14 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.5.20',
+    date: '2026-12-26',
+    title: 'Report: total nilai tanpa label',
+    items: [
+      'Baris total tiap transaksi di Report hanya menampilkan angkanya di kolom Keterangan, tanpa tulisan Total nilai.',
+    ],
+  },
+  {
     version: '1.5.19',
     date: '2026-12-26',
     title: 'Report: total nilai di kolom Keterangan',
