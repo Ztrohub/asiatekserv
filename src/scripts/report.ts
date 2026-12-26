@@ -21,11 +21,14 @@ function rangeLabel(from: string, to: string): string {
 const num = (n: number | null) => (n === null ? '' : fmtMoney(n));
 
 function renderReport(data: any): string {
-  const rows: string[] = [];
+  const groups: string[] = [];
   if (!data.baris.length) {
-    rows.push(`<tr><td colspan="7" class="report-empty">Tidak ada pekerjaan pada rentang tanggal ini.</td></tr>`);
+    groups.push(`<tbody><tr><td colspan="7" class="report-empty">Tidak ada pekerjaan pada rentang tanggal ini.</td></tr></tbody>`);
   }
-  for (const b of data.baris) {
+  // Satu tbody per transaksi: garis tebal memisahkan transaksi, garis tipis untuk tiap detail.
+  // Transaksi selang-seling diberi latar berbeda agar mudah dibaca.
+  data.baris.forEach((b: any, i: number) => {
+    const rows: string[] = [];
     rows.push(`
       <tr class="rp-job">
         <td>${esc(fmtTgl(b.tanggal))}</td>
@@ -49,7 +52,8 @@ function renderReport(data: any): string {
         <td class="num">${num(x.pendapatan)}</td>
       </tr>`);
     }
-  }
+    groups.push(`<tbody class="rp-group${i % 2 ? ' rp-alt' : ''}">${rows.join('')}</tbody>`);
+  });
   const t = data.total;
   const periode = rangeLabel(data.dari ?? '', data.sampai ?? '');
   return `
@@ -66,7 +70,7 @@ function renderReport(data: any): string {
             <th class="num">Harga pokok</th><th class="num">Pendapatan</th>
           </tr>
         </thead>
-        <tbody>${rows.join('')}</tbody>
+        ${groups.join('')}
         <tfoot>
           <tr>
             <td colspan="5">Total</td>
@@ -87,7 +91,8 @@ export function mountReport() {
   const report = document.getElementById('rp-report') as HTMLElement;
   const rangeBtn = $<HTMLButtonElement>('[data-range]');
 
-  const state: State = { pekerja: '', from: todayIso(), to: todayIso() };
+  // Default: bulan ini
+  const state: State = { pekerja: '', from: monthRange(0).from, to: monthRange(0).to };
 
   const hideResult = () => {
     ringkasan.hidden = true;

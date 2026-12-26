@@ -13,6 +13,16 @@ export type ChangeEntry = {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    version: '1.5.5',
+    date: '2026-12-26',
+    title: 'Report: default bulan ini dan garis per transaksi',
+    items: [
+      'Tanggal dijadwalkan di Report sekarang default ke bulan ini (sebelumnya hari ini). Dashboard tidak berubah.',
+      'Di Report, garis tebal memisahkan tiap transaksi, dan garis tipis untuk tiap detail pembayaran.',
+      'Transaksi di Report diberi latar selang-seling agar lebih mudah dibaca.',
+    ],
+  },
+  {
     version: '1.5.4',
     date: '2026-12-26',
     title: 'Urutan tombol tanggal',
